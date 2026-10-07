@@ -1,4 +1,4 @@
-"""Compatible CPU/CUDA environment contracts; no backend implementation."""
+"""Compatible CPU/CUDA environment contracts, shared by the simulation backends."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable

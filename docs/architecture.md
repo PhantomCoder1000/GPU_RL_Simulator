@@ -6,9 +6,11 @@ The target is a heavyweight native Windows desktop application, not a website.
 CUDA is the primary execution architecture. CPU serves correctness validation,
 environment/PPO benchmarks, and a performance baseline.
 
-Milestone 1 supplies schemas, APIs, tensor specifications, utilities, and tests.
-It does not implement any environment, PPO, worker, GUI, benchmark engine,
-database, visualization, or packaging. Create later modules incrementally.
+Milestone 1 supplied schemas, APIs, tensor specifications, utilities, and tests.
+The rapid prototype now adds the independent scalar oracle, batched CPU/CUDA
+environments, deterministic parity tests, and a headless environment benchmark.
+PPO, worker transport, GUI, database, visualization, and packaging remain deferred.
+CUDA remains the primary architecture. Create later modules incrementally.
 
 The existing .venv, Python 3.11, PyTorch/CUDA installation, and system
 configuration must remain intact.
@@ -27,8 +29,8 @@ configuration must remain intact.
 | storage | Versioned metadata, metrics, checkpoints, later experiment index |
 | utils | Explicit device selection, paths, logging, common validation |
 
-Only config, environment contracts, and utility packages exist in Milestone 1.
-There is no application entry point because no runnable application exists.
+Config, environment backends/contracts, utilities, and environment benchmarking now exist.
+There is no desktop entry point yet. benchmark_env.py is a headless research utility.
 
 Eventual desktop pages are Dashboard, Environment Designer, Training Control,
 Live Simulation, Parallel Environment Viewer, CPU vs GPU Benchmark, Training
@@ -102,7 +104,7 @@ Invalid obstacle slots are all zero. Dimension is D = 4 + 4*M.
 No ray sensor or partial-observation mode is implemented.
 Version 1 float computation uses float32; actions/counters use int64.
 
-These rules are contracts for later implementations, not a simulator.
+The scalar oracle and batched backends implement these rules.
 
 ## Batched tensor interface
 
@@ -139,7 +141,7 @@ The collector copies them into preallocated owned rollout storage on the same
 device before stepping again. Frozen dataclasses do not freeze tensor contents.
 
 reset_mask uses a fixed-size on-device bool mask and returns full observations;
-an all-false mask changes no state. Initial seeding occurs at a reset boundary.
+an all-false mask preserves visible simulation state. Fixed-size candidate generation advances the private RNG, even for an all-false mask. Initial seeding occurs at a reset boundary.
 Later reset sampling remains on CUDA and avoids Python loops or unbounded
 per-environment rejection. The scalar oracle uses independent NumPy math and
 may expose scalar state; it is not the headline CPU performance baseline.
@@ -236,4 +238,24 @@ No performance claims are valid before the benchmark campaign.
 11. Multi-seed research campaign and final results.
 12. Windows packaging and demonstration.
 
-Each milestone introduces only the modules it needs. Milestone 2 has not started.
+The rapid prototype implements simulation and basic benchmarking scope from
+milestones 2-5. Runtime correctness/capacity remain gated on local test and
+benchmark results. PPO and GUI do not start automatically.
+
+## Prototype implementation details
+
+- reference_env.py uses independent Python geometry/NumPy observations.
+- tensor_state.py uploads immutable map/reset pools once at construction.
+- tensor_kernels.py implements batched swept collision and observations.
+- tensor_env.py owns preallocated state/result buffers and masked device resets.
+- cpu_env.py and cuda_env.py select placement for the same tensor computation.
+- step() and its tensor helpers contain no individual-environment loops,
+  host reads, nonzero compaction, or CPU/GPU transfers.
+- snapshot() is an explicit display transfer outside the simulation hot path.
+- State loading is a device-local debug boundary, not part of normal stepping.
+- Device-local reset candidates are generated for the full batch every step.
+  CPU/CUDA RNG sequences are not required to match; parity tests use singleton pools.
+- Eager PyTorch operations still allocate transient intermediates. Persistent
+  state, geometry, output buffers, and action tapes are allocated before timing.
+- This stage is headless; the approved separate GUI compute worker remains a
+  future application boundary and has not been implemented.

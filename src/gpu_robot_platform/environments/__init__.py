@@ -1,1 +1,1 @@
-"""Environment contracts only; no simulation backends are implemented."""
+"""Environment contracts and opt-in scalar/CPU/CUDA implementations. No eager imports."""

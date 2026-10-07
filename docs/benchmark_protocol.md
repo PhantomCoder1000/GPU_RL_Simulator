@@ -1,7 +1,9 @@
 # CPU/GPU benchmark protocol
 
-This is a future measurement specification. Milestone 1 contains configuration
-contracts, not a timing engine or performance results.
+The rapid prototype includes a basic headless engine following the timing and
+equivalent-work rules below. Advanced campaign/statistical/monitoring sections
+remain the research protocol, not implemented features. No results have been
+fabricated; run the local benchmark to obtain measurements.
 
 ## Research comparisons
 
@@ -29,8 +31,7 @@ seeds alone do not establish identical CPU/CUDA random streams.
 
 Profile separately to confirm movement, collision, rewards, observations,
 termination, and resets actually execute on CUDA and state remains device-local.
-Profiler overhead is excluded from formal timing. No parity/performance result
-exists yet.
+Profiler overhead is excluded from formal timing. Automated parity tests exist; new runtime results must be verified locally.
 
 ## Environment-only campaign
 
@@ -156,3 +157,43 @@ Report uncertainty and failures, not only the fastest seed.
 
 No speedup, supported-capacity, or training-time claims are made before these
 measurements and correctness gates are complete.
+
+## Running the prototype
+
+From the repository root, using the existing virtual environment:
+
+    & .\.venv\Scripts\python.exe .\benchmark_env.py --counts 1 16 64 256 512 1024 2048 4096 --steps 2048 --warmup 256 --repeats 5
+
+A shorter pilot with an explicitly labeled single-thread CPU baseline:
+
+    & .\.venv\Scripts\python.exe .\benchmark_env.py --counts 1 64 256 1024 4096 --steps 256 --warmup 64 --repeats 3 --cpu-threads 1
+
+Repeat with a suitable documented multicore thread count before making a
+headline comparison. Omitting --cpu-threads uses and records PyTorch's current
+thread count. No global/system thread settings are changed; overrides are
+process-local and restored by the benchmark runner.
+
+The built-in map has four circles, 16 padded obstacle slots, singleton reset
+pools, and a 64-step episode limit. A 72-tick action tape holds each direction
+for eight ticks, phase-shifted by environment. CPU and CUDA receive identical
+tapes, uploaded before timing. Custom --config JSON uses existing schemas;
+paired benchmark reset pools must each contain exactly one point.
+
+Before timing, CPU/CUDA execute a 16-step parity preflight with explicit result
+copies to CPU. Those copies are outside timing and are not in step().
+Each repeated block warms up and then resets to matching initial states.
+CUDA synchronizes once before and once after the complete measured block,
+never after each timed step. CPU/CUDA order alternates across repeats.
+
+The engine reports median elapsed seconds, individual environment steps/sec,
+and speedup = median CPU elapsed / median CUDA elapsed. It retains all raw
+blocks in raw.csv, summaries/status/reasons in summary.csv, and configuration,
+software/hardware/thread metadata in metadata.json. Optional --output must
+name a new directory. Existing measurements are not overwritten.
+
+Unavailable CUDA, invalid device requests, and genuine allocation failures
+are reported with reasons and blank GPU timing/speedup. Unexpected exceptions
+or parity failures stop the run rather than being labeled capacity limits.
+Counts are runtime experiments, not guaranteed support. Device-event timings,
+confidence intervals, NVML telemetry, driver identification, and PPO benchmarks
+are not implemented in this prototype.
