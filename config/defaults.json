@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "name": "navigation",
+  "purpose": "training",
+  "device": {
+    "backend": "cuda",
+    "index": 0
+  },
+  "num_envs": 256,
+  "seed": 0,
+  "environment": {
+    "map": {
+      "name": "default",
+      "width": 10.0,
+      "height": 10.0,
+      "obstacles": [],
+      "start_pool": [{"x": 1.0, "y": 1.0}],
+      "target_pool": [{"x": 9.0, "y": 9.0}]
+    },
+    "robot": {"radius": 0.15, "speed": 1.0, "timestep": 0.1},
+    "rewards": {
+      "progress_weight": 1.0,
+      "step_cost": 0.01,
+      "success_bonus": 10.0,
+      "collision_penalty": 10.0
+    },
+    "observations": {"max_obstacles": 16},
+    "goal_radius": 0.35,
+    "max_episode_steps": 500
+  },
+  "ppo": {
+    "rollout_horizon": 128,
+    "minibatch_size": 1024,
+    "epochs": 4,
+    "total_transitions": 1048576,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_epsilon": 0.2,
+    "entropy_coefficient": 0.01,
+    "value_coefficient": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "evaluation": {
+    "episodes": 100,
+    "interval_updates": 10,
+    "success_threshold": 0.8,
+    "sustained_evaluations": 3
+  },
+  "benchmark": {
+    "environment_counts": [1, 16, 64, 256, 512, 1024, 2048, 4096],
+    "warmup_batch_steps": 256,
+    "measured_batch_steps": 2048,
+    "repeats": 5,
+    "cpu_threads": null
+  }
+}
