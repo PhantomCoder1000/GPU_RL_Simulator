@@ -6,7 +6,7 @@ A university research project for a native Windows desktop application.
 CUDA is the primary execution architecture; CPU provides validation and
 benchmark baselines. No performance claims are made before measurement.
 
-## Current status: functional simulation prototype
+## Current status: presentation prototype
 
 Implemented:
 
@@ -19,10 +19,31 @@ Implemented:
 - Headless environment-only timing with warmup, repeated synchronized blocks,
   paired action/reset workloads, raw CSV results, and metadata.
 
-PPO, GUI, compute-worker transport, database, designer, experiment manager,
-advanced visualization, and packaging remain out of scope. The approved
-separate GUI compute worker architecture is retained for a later stage.
-No dependency installation or environment modification is needed.
+The presentation stage adds basic CUDA PPO, policy save/load and deterministic
+evaluation, a separate Windows compute process, and one native PySide6 window.
+Database, designer, experiment manager, eight finished pages and packaging remain
+deferred. No dependency installation or environment modification is needed.
+
+## Launch the presentation
+
+    & .\.venv\Scripts\python.exe .\launch_gui.py
+
+Small CUDA PPO smoke run (two updates and deterministic evaluation):
+
+    & .\.venv\Scripts\python.exe .\train_ppo.py --num-envs 256 --rollout-length 32 --epochs 2 --minibatch-size 512 --updates 2 --eval-episodes 8 --save .\models\ppo_smoke.pt
+
+The window renders one selected environment while PPO remains batched on CUDA.
+Start/Stop/Reset run through a spawned compute process; GUI widgets stay on the
+main thread. Save/Load persists policy weights while idle. Another Start keeps
+weights with fresh optimizer state and per-run statistics; Reset discards them.
+Short training runs establish functioning PPO, not convergence.
+
+The performance panel loads the saved pilot, with the exact qualification
+**Pilot benchmark — single-thread CPU baseline**. The measured 4,096-environment
+result is CPU ~335,488 versus GPU ~2,203,673 env steps/s, ~6.57x. This is historical
+environment-only performance, not PPO or multicore CPU performance. A tracked
+fallback preserves the user-verified measurements if experiment artifacts are
+absent. See [presentation contracts and limitations](docs/presentation_prototype.md).
 
 ## Existing environment and tests
 
@@ -44,11 +65,13 @@ synchronizations; structural guards also reject explicit hot-path host reads
 and environment loops. These are not substitutes for eventual profiling.
 An interpreter that cannot start is an execution-session blocker, not an
 application test failure. Milestone 1 was verified locally: 131 passed,
-1 skipped (Windows symlink creation unavailable).
+1 skipped (Windows symlink creation unavailable). The subsequent simulation
+stage was verified locally: 195 passed, 1 skipped, 0 failed. New presentation
+tests require local execution; these earlier totals do not include PPO/GUI.
 
 Do not recreate .venv, reinstall Python/PyTorch/CUDA, or change system settings.
 No editable install is required; pytest imports src directly and benchmark_env.py
-bootstraps the checkout. Package metadata is not a final dependency lock or
+bootstraps the checkout. launch_gui.py and train_ppo.py do the same. Package metadata is not a final dependency lock or
 deployment specification.
 
 ## Benchmark
@@ -119,9 +142,14 @@ by step. The CUDA step/reset computation has no CPU/GPU state transfer.
 - src/gpu_robot_platform/config/: existing strict versioned configuration.
 - src/gpu_robot_platform/environments/: contracts, oracle, batched backends.
 - src/gpu_robot_platform/benchmarking/: headless environment-only engine.
+- src/gpu_robot_platform/rl/: network, owned rollout, GAE, PPO, evaluation, checkpoints.
+- src/gpu_robot_platform/application/: compute worker and presentation run configuration.
+- src/gpu_robot_platform/gui/: main-thread controller, native window and map canvas.
+- src/gpu_robot_platform/storage/: qualified pilot artifact reader.
 - src/gpu_robot_platform/utils/: device, paths, logging, validation.
 - config/defaults.json: schema-version-1 example.
-- tests/: foundation, simulation/parity, benchmark checks.
+- config/presentation_pilot.json: user-verified fallback benchmark measurements.
+- tests/: foundation, simulation/parity, benchmark, PPO, transport and GUI checks.
 - [Architecture](docs/architecture.md)
 - [Benchmark protocol](docs/benchmark_protocol.md)
 
@@ -132,7 +160,7 @@ intermediates; performance optimization is deferred until measured.
 
 ## Next task
 
-Run the complete local test suite, then pilot/full benchmarks and review actual
-results. Once the simulation is verified, the next implementation stage is
-headless PPO with a fully GPU-resident rollout/GAE/update pipeline. PPO and GUI
-will not start automatically.
+Run the full local suite, the short CUDA PPO smoke command and the desktop
+presentation. Verify Stop/Reset/Save/Load while watching one selected robot.
+Learning quality and training throughput still need measurement. No further
+milestone, benchmark campaign or commit starts automatically.

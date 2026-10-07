@@ -1,0 +1,39 @@
+{
+  "label": "Pilot benchmark — single-thread CPU baseline",
+  "provenance": "User-verified environment-only pilot supplied on 2026-10-07",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cpu_threads": 1,
+  "scope": "environment-only",
+  "rows": [
+    {
+      "environment_count": 1,
+      "cpu_steps_per_second": 3111,
+      "gpu_steps_per_second": 840,
+      "speedup": 0.27
+    },
+    {
+      "environment_count": 64,
+      "cpu_steps_per_second": 115825,
+      "gpu_steps_per_second": 51698,
+      "speedup": 0.446
+    },
+    {
+      "environment_count": 256,
+      "cpu_steps_per_second": 254066,
+      "gpu_steps_per_second": 198975,
+      "speedup": 0.783
+    },
+    {
+      "environment_count": 1024,
+      "cpu_steps_per_second": 312064,
+      "gpu_steps_per_second": 864713,
+      "speedup": 2.771
+    },
+    {
+      "environment_count": 4096,
+      "cpu_steps_per_second": 335488,
+      "gpu_steps_per_second": 2203673,
+      "speedup": 6.569
+    }
+  ]
+}

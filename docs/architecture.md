@@ -9,8 +9,11 @@ environment/PPO benchmarks, and a performance baseline.
 Milestone 1 supplied schemas, APIs, tensor specifications, utilities, and tests.
 The rapid prototype now adds the independent scalar oracle, batched CPU/CUDA
 environments, deterministic parity tests, and a headless environment benchmark.
-PPO, worker transport, GUI, database, visualization, and packaging remain deferred.
+The presentation stage adds basic PPO, a spawned CUDA worker, a single PySide6
+window, selected-state rendering and a qualified benchmark file reader.
+Database, full designer, eight finished pages and packaging remain deferred.
 CUDA remains the primary architecture. Create later modules incrementally.
+See [presentation implementation contracts](presentation_prototype.md).
 
 The existing .venv, Python 3.11, PyTorch/CUDA installation, and system
 configuration must remain intact.
@@ -29,8 +32,9 @@ configuration must remain intact.
 | storage | Versioned metadata, metrics, checkpoints, later experiment index |
 | utils | Explicit device selection, paths, logging, common validation |
 
-Config, environment backends/contracts, utilities, and environment benchmarking now exist.
-There is no desktop entry point yet. benchmark_env.py is a headless research utility.
+Config, environment backends/contracts, utilities and environment benchmarking exist.
+train_ppo.py runs headless CUDA PPO. launch_gui.py opens the one-window desktop
+presentation. benchmark_env.py remains a separate environment-only research utility.
 
 Eventual desktop pages are Dashboard, Environment Designer, Training Control,
 Live Simulation, Parallel Environment Viewer, CPU vs GPU Benchmark, Training
@@ -56,7 +60,8 @@ Qt GUI objects stay on the main thread:
 [Qt threading guidance](https://doc.qt.io/qtforpython-6.8/overviews/qtdoc-thread-basics.html).
 
 Maps/configurations are immutable per run. Designer changes affect future runs.
-Worker transport and lifecycle will be implemented with the desktop milestone.
+The presentation worker and lifecycle now implement these ownership boundaries;
+full application job scheduling remains deferred.
 
 ## Version 1 environment semantics
 
@@ -162,7 +167,7 @@ loops are excluded from the hot path. Start with one CUDA stream and eager
 float32 operations. Optimize launch overhead only after measurement.
 
 Rollouts have shape [T,N,...], flattened to B=T*N for PPO minibatches.
-For each transition, the eventual GAE implementation uses:
+For each transition, the implemented GAE uses:
 
     delta = reward + gamma * (1 - terminated) * V(step_observation) - V(observation)
     advantage = delta + gamma * lambda * (1 - (terminated | truncated)) * next_advantage
@@ -172,7 +177,8 @@ appropriate numeric dtype before arithmetic.
 Truncated transitions bootstrap from the final observation, never a reset
 observation. Both termination kinds stop advantage propagation into a new
 episode. Rollout cuts bootstrap continuing state but stop the finite backward
-advantage recursion. Evaluation uses held-out scenarios and separate RNG state.
+advantage recursion. Evaluation uses a separate environment/RNG on the same presentation map.
+Held-out scenario evaluation remains future research work.
 
 Termination/truncation semantics:
 [Gymnasium time-limit guidance](https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/).
@@ -200,7 +206,8 @@ Later storage uses JSON/CSV, a standard-library SQLite index, and PyTorch
 checkpoints. Checkpoints include model/optimizer, counters, RNG states, and
 normalization state; exact continuation also needs environment state.
 Checkpoint at completed update boundaries initially. Files use atomic final
-replacement. No storage engine is implemented in Milestone 1.
+replacement. The presentation persists policy weights/dimensions only; full
+optimizer/RNG/environment resume and the storage index remain deferred.
 
 Imports do not query CUDA or modify logging/files. Device utilities never set
 the global device or silently fallback. Path roots are explicit and output
@@ -221,11 +228,13 @@ UTC timestamps, and preserves root logger configuration.
 - Windows spawn/packaging: introduce guarded startup; test packaging later.
 
 Environment counts 2048/4096 are targets, not promised supported capacities.
-No performance claims are valid before the benchmark campaign.
+Only measured, qualified results may be reported. The user-verified pilot uses
+an explicitly selected single-thread CPU baseline; it does not establish PPO
+speedup or comparison against a multicore CPU baseline.
 
 ## Milestones
 
-1. Foundation/contracts: current scope.
+1. Foundation/contracts: completed and locally verified.
 2. Independent scalar reference environment and correctness tests.
 3. Batched CPU baseline verified against the oracle.
 4. GPU-parallel CUDA environment with device-residency/parity checks.
@@ -238,9 +247,12 @@ No performance claims are valid before the benchmark campaign.
 11. Multi-seed research campaign and final results.
 12. Windows packaging and demonstration.
 
-The rapid prototype implements simulation and basic benchmarking scope from
-milestones 2-5. Runtime correctness/capacity remain gated on local test and
-benchmark results. PPO and GUI do not start automatically.
+Simulation and environment-only benchmarking from milestones 2-5 were locally
+verified (195 passed, 1 skipped) and the qualified RTX 4060 pilot was measured.
+The presentation implements basic PPO/device residency and a small desktop
+worker/window from milestones 6-8. Held-out evaluation, training comparisons
+and the full desktop shell remain deferred. New PPO/GUI behavior needs local
+runtime verification. No further milestone begins automatically.
 
 ## Prototype implementation details
 
@@ -257,5 +269,9 @@ benchmark results. PPO and GUI do not start automatically.
   CPU/CUDA RNG sequences are not required to match; parity tests use singleton pools.
 - Eager PyTorch operations still allocate transient intermediates. Persistent
   state, geometry, output buffers, and action tapes are allocated before timing.
-- This stage is headless; the approved separate GUI compute worker remains a
-  future application boundary and has not been implemented.
+- Environment benchmarking remains headless and separate from PPO/GUI.
+- The presentation compute process now owns CUDA/PPO, with bounded CPU-only
+  events/metrics/snapshots and a main-thread Qt polling adapter.
+- rl/ implements actor/critic, owned rollout, GAE, clipped PPO and evaluation.
+- gui/ renders one selected state and the qualified historical pilot panel.
+- See presentation_prototype.md for implementation limits and local commands.
