@@ -88,7 +88,7 @@ class PPOTrainer:
         return {
             "steps": self.total_steps, "updates": self.updates,
             "optimizer_steps": self.updater.optimizer_steps,
-            "episodes": int(episodes),
+            "episodes": int(episodes), "successful_episodes": int(successes),
             "average_reward": return_sum / episodes if episodes else None,
             "success_rate": successes / episodes if episodes else None,
             "loss": total, "policy_loss": policy, "value_loss": value,

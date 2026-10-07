@@ -1,0 +1,259 @@
+{
+  "event": "validation_result",
+  "format_version": 1,
+  "scope": "headless PPO training/evaluation/checkpoint I/O; excludes initial setup and GUI",
+  "device": "cuda:0",
+  "configuration": {
+    "schema_version": 1,
+    "name": "presentation-learning-validation",
+    "purpose": "training",
+    "device": {
+      "backend": "cuda",
+      "index": 0
+    },
+    "num_envs": 256,
+    "seed": 0,
+    "environment": {
+      "map": {
+        "name": "presentation-short-navigation",
+        "width": 6,
+        "height": 6,
+        "obstacles": [
+          {
+            "center": {
+              "x": 1.5,
+              "y": 1.5
+            },
+            "radius": 0.45
+          },
+          {
+            "center": {
+              "x": 4.5,
+              "y": 4.5
+            },
+            "radius": 0.45
+          }
+        ],
+        "start_pool": [
+          {
+            "x": 2.6,
+            "y": 2.6
+          },
+          {
+            "x": 3.4,
+            "y": 2.6
+          },
+          {
+            "x": 2.6,
+            "y": 3.4
+          },
+          {
+            "x": 3.4,
+            "y": 3.4
+          }
+        ],
+        "target_pool": [
+          {
+            "x": 4.5,
+            "y": 3
+          },
+          {
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4.5
+          },
+          {
+            "x": 3,
+            "y": 1.5
+          }
+        ]
+      },
+      "robot": {
+        "radius": 0.25,
+        "speed": 1,
+        "timestep": 0.25
+      },
+      "rewards": {
+        "progress_weight": 8,
+        "step_cost": 0.01,
+        "success_bonus": 5,
+        "collision_penalty": 2
+      },
+      "observations": {
+        "max_obstacles": 16
+      },
+      "goal_radius": 0.25,
+      "max_episode_steps": 64
+    },
+    "ppo": {
+      "rollout_horizon": 64,
+      "minibatch_size": 1024,
+      "epochs": 4,
+      "total_transitions": 1048576,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_epsilon": 0.2,
+      "entropy_coefficient": 0.002,
+      "value_coefficient": 0.5,
+      "max_grad_norm": 0.5
+    },
+    "evaluation": {
+      "episodes": 128,
+      "interval_updates": 4,
+      "success_threshold": 0.8,
+      "sustained_evaluations": 3
+    },
+    "benchmark": {
+      "environment_counts": [
+        1,
+        16,
+        64,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "warmup_batch_steps": 256,
+      "measured_batch_steps": 2048,
+      "repeats": 5,
+      "cpu_threads": null
+    }
+  },
+  "baseline": {
+    "episodes": 128,
+    "successful_episodes": 0,
+    "average_reward": -2.251910448074341,
+    "success_rate": 0.0,
+    "average_episode_length": 57.75,
+    "collision_rate": 0.125,
+    "truncation_rate": 0.875
+  },
+  "final_evaluation": {
+    "episodes": 128,
+    "successful_episodes": 128,
+    "average_reward": 6.234253883361816,
+    "success_rate": 1.0,
+    "average_episode_length": 6.5,
+    "collision_rate": 0.0,
+    "truncation_rate": 0.0
+  },
+  "best_evaluation": {
+    "episodes": 128,
+    "successful_episodes": 128,
+    "average_reward": 6.2651591300964355,
+    "success_rate": 1.0,
+    "average_episode_length": 6.5,
+    "collision_rate": 0.0,
+    "truncation_rate": 0.0
+  },
+  "best_update": 8,
+  "best_steps": 131072,
+  "best_policy": "models\\presentation_learning_best.pt",
+  "updates_completed": 16,
+  "steps": 262144,
+  "threshold": 0.8,
+  "target_met": true,
+  "learning_improved": true,
+  "success_improvement": 1.0,
+  "sustained_target_met": true,
+  "validation_passed": true,
+  "elapsed_seconds": 6.634673800086603,
+  "evaluation_history": [
+    {
+      "event": "evaluation",
+      "update": 0,
+      "steps": 0,
+      "deterministic": true,
+      "balanced_resets": true,
+      "eval_seed": 123,
+      "episodes": 128,
+      "successful_episodes": 0,
+      "average_reward": -2.251910448074341,
+      "success_rate": 0.0,
+      "average_episode_length": 57.75,
+      "collision_rate": 0.125,
+      "truncation_rate": 0.875,
+      "saved_best": true,
+      "evaluation_seconds": 0.3512470999266952,
+      "elapsed_seconds": 0.35637170006521046
+    },
+    {
+      "event": "evaluation",
+      "update": 4,
+      "steps": 65536,
+      "deterministic": true,
+      "balanced_resets": true,
+      "eval_seed": 123,
+      "episodes": 128,
+      "successful_episodes": 0,
+      "average_reward": 0.38917991518974304,
+      "success_rate": 0.0,
+      "average_episode_length": 64.0,
+      "collision_rate": 0.0,
+      "truncation_rate": 1.0,
+      "saved_best": true,
+      "evaluation_seconds": 0.12605149997398257,
+      "elapsed_seconds": 2.013304900145158
+    },
+    {
+      "event": "evaluation",
+      "update": 8,
+      "steps": 131072,
+      "deterministic": true,
+      "balanced_resets": true,
+      "eval_seed": 123,
+      "episodes": 128,
+      "successful_episodes": 128,
+      "average_reward": 6.2651591300964355,
+      "success_rate": 1.0,
+      "average_episode_length": 6.5,
+      "collision_rate": 0.0,
+      "truncation_rate": 0.0,
+      "saved_best": true,
+      "evaluation_seconds": 0.11838130000978708,
+      "elapsed_seconds": 3.495139200007543
+    },
+    {
+      "event": "evaluation",
+      "update": 12,
+      "steps": 196608,
+      "deterministic": true,
+      "balanced_resets": true,
+      "eval_seed": 123,
+      "episodes": 128,
+      "successful_episodes": 128,
+      "average_reward": 6.253002166748047,
+      "success_rate": 1.0,
+      "average_episode_length": 6.5,
+      "collision_rate": 0.0,
+      "truncation_rate": 0.0,
+      "saved_best": false,
+      "evaluation_seconds": 0.1248327000066638,
+      "elapsed_seconds": 4.974986700108275
+    },
+    {
+      "event": "evaluation",
+      "update": 16,
+      "steps": 262144,
+      "deterministic": true,
+      "balanced_resets": true,
+      "eval_seed": 123,
+      "episodes": 128,
+      "successful_episodes": 128,
+      "average_reward": 6.234253883361816,
+      "success_rate": 1.0,
+      "average_episode_length": 6.5,
+      "collision_rate": 0.0,
+      "truncation_rate": 0.0,
+      "saved_best": false,
+      "evaluation_seconds": 0.12578139989636838,
+      "elapsed_seconds": 6.423838700167835
+    }
+  ],
+  "summary_path": "models\\presentation_learning_best.pt.validation.json"
+}

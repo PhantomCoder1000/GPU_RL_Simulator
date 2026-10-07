@@ -45,6 +45,28 @@ environment-only performance, not PPO or multicore CPU performance. A tracked
 fallback preserves the user-verified measurements if experiment artifacts are
 absent. See [presentation contracts and limitations](docs/presentation_prototype.md).
 
+## Presentation learning validation
+
+The presentation now uses a separate short navigation map with varied starts,
+targets in four directions, two collidable obstacles and stronger progress
+shaping. The goal radius remains 0.25. The original benchmark workload/results
+are unchanged. See the [20-point learning audit](docs/learning_diagnosis.md).
+
+Fresh CUDA training with an untrained baseline, balanced periodic deterministic
+evaluations and best-policy saving:
+
+    & .\.venv\Scripts\python.exe .\train_ppo.py --config .\config\learning_validation.json --updates 64 --eval-interval 4 --eval-episodes 128 --balanced-evaluation --stop-on-target --save-best .\models\presentation_learning_best.pt
+
+Each evaluation reports actual success, reward and episode length. The saved
+policy is reloaded and checked; a missed 80% target is reported with exit code 2.
+Results/configuration/history go to
+models/presentation_learning_best.pt.validation.json. Validation refuses --load
+so this command starts from scratch. Stop concurrent GUI training during the run,
+then load the best policy through the existing GUI controls. Use Reset before
+fresh GUI training.
+
+No convergence result is claimed until measured locally.
+
 ## Existing environment and tests
 
 Use the existing Python 3.11.9 environment from the repository root:

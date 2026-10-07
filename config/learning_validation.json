@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "name": "presentation-learning-validation",
+  "purpose": "training",
+  "device": {
+    "backend": "cuda",
+    "index": 0
+  },
+  "num_envs": 256,
+  "seed": 0,
+  "environment": {
+    "map": {
+      "name": "presentation-short-navigation",
+      "width": 6,
+      "height": 6,
+      "obstacles": [
+        {
+          "center": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "radius": 0.45
+        },
+        {
+          "center": {
+            "x": 4.5,
+            "y": 4.5
+          },
+          "radius": 0.45
+        }
+      ],
+      "start_pool": [
+        {
+          "x": 2.6,
+          "y": 2.6
+        },
+        {
+          "x": 3.4,
+          "y": 2.6
+        },
+        {
+          "x": 2.6,
+          "y": 3.4
+        },
+        {
+          "x": 3.4,
+          "y": 3.4
+        }
+      ],
+      "target_pool": [
+        {
+          "x": 4.5,
+          "y": 3
+        },
+        {
+          "x": 1.5,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 4.5
+        },
+        {
+          "x": 3,
+          "y": 1.5
+        }
+      ]
+    },
+    "robot": {
+      "radius": 0.25,
+      "speed": 1,
+      "timestep": 0.25
+    },
+    "rewards": {
+      "progress_weight": 8,
+      "step_cost": 0.01,
+      "success_bonus": 5,
+      "collision_penalty": 2
+    },
+    "observations": {
+      "max_obstacles": 16
+    },
+    "goal_radius": 0.25,
+    "max_episode_steps": 64
+  },
+  "ppo": {
+    "rollout_horizon": 64,
+    "minibatch_size": 1024,
+    "epochs": 4,
+    "total_transitions": 1048576,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_epsilon": 0.2,
+    "entropy_coefficient": 0.002,
+    "value_coefficient": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "evaluation": {
+    "episodes": 128,
+    "interval_updates": 4,
+    "success_threshold": 0.8,
+    "sustained_evaluations": 3
+  },
+  "benchmark": {
+    "environment_counts": [
+      1,
+      16,
+      64,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "warmup_batch_steps": 256,
+    "measured_batch_steps": 2048,
+    "repeats": 5,
+    "cpu_threads": null
+  }
+}

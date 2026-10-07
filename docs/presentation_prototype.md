@@ -104,6 +104,17 @@ Average reward and success are cumulative completed-episode training statistics
 at the last report, including time-limit episodes in the denominator. They are
 not deterministic evaluation results. No synthetic reward trend is displayed.
 
+## Learning-specific presentation correction
+
+The presentation configuration is now independent of the benchmark map. It uses
+a 6x6 world, four varied starts, four target directions, two collidable circles,
+progress weight 8 and entropy coefficient 0.002. Goal radius remains 0.25.
+PPO arithmetic, GUI code and benchmark artifacts are unchanged.
+
+Use [the learning audit and validation command](learning_diagnosis.md) to compare
+the untrained baseline with periodically evaluated deterministic policies and save
+the best. Smoke training remains a two-update infrastructure check.
+
 ## Qualified pilot measurements
 
 The label is always:

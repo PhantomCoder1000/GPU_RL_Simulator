@@ -104,7 +104,7 @@ def test_metrics_snapshots_and_main_thread_rendering(app, window):
     assert view.success_label.text() == "12.0%"
     controller.preview.emit({
         "index": 0, "episode_id": 1, "episode_step": 3,
-        "robot": (2., 3.), "target": (9., 9.), "steps": 2000,
+        "robot": (2., 3.), "target": (4.5, 3.), "steps": 2000,
     })
     assert view.canvas.robot == (2., 3.)
     assert view.step_label.text() == "2,048"  # Old sampled frames cannot regress counters.
@@ -122,14 +122,15 @@ def test_old_run_frames_ignored_after_reset(app, window):
     app.processEvents()
     controller.preview.emit({
         "run_id": old_run, "index": 0, "episode_id": 9, "episode_step": 4,
-        "robot": (5., 5.), "target": (9., 9.), "steps": 1000,
+        "robot": (5., 5.), "target": (4.5, 3.), "steps": 1000,
     })
     controller.metrics.emit({
         "run_id": old_run, "steps": 1000, "updates": 4, "episodes": 3,
         "average_reward": 10., "success_rate": 1.,
     })
     assert view.step_label.text() == "0"
-    assert view.canvas.robot == (1., 1.)
+    start = view.config.environment.map.start_pool[0]
+    assert view.canvas.robot == (start.x, start.y)
     assert view.reward_label.text() == "—"
 
 
