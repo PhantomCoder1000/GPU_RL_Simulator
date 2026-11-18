@@ -54,6 +54,8 @@ class TrainingController(QObject):
             self.event.emit({"kind": "unavailable", "message": str(error)})
 
     def command(self, kind, **fields):
+        if kind == "load":
+            self.stop.clear()
         try:
             self.commands.put_nowait({"kind": kind, **fields})
         except queue.Full:

@@ -1,4 +1,9 @@
-"""Clipped PPO update; optimizer and minibatches stay on the policy device."""
+"""Clipped PPO update; optimizer and minibatches stay on the policy device.
+
+Algorithm: Schulman et al., Proximal Policy Optimization Algorithms (2017),
+https://arxiv.org/abs/1707.06347. PPO is an established method, not a new
+algorithm contributed by this project. See docs/references.md for attribution.
+"""
 
 from dataclasses import dataclass
 
@@ -19,15 +24,28 @@ class Losses:
 
 def ppo_loss(
     log_probs, old_log_probs, advantages, values, returns, entropy,
-    *, clip_epsilon=0.2, value_coefficient=0.5, entropy_coefficient=0.01,
+    *, weights=None, clip_epsilon=0.2, value_coefficient=0.5, entropy_coefficient=0.01,
 ) -> Losses:
+    if weights is not None:
+        enabled = weights > 0
+        # Mask BEFORE exponentiation/squaring: zero * inf would still be NaN.
+        log_probs = torch.where(enabled, log_probs, 0.)
+        old_log_probs = torch.where(enabled, old_log_probs, 0.)
+        advantages = torch.where(enabled, advantages, 0.)
+        values = torch.where(enabled, values, 0.)
+        returns = torch.where(enabled, returns, 0.)
+        entropy = torch.where(enabled, entropy, 0.)
+    def mean(tensor):
+        if weights is None:
+            return tensor.mean()
+        return (tensor * weights).sum() / weights.sum().clamp_min(1)
     ratio = (log_probs - old_log_probs).exp()
-    policy = -torch.minimum(
+    policy = -mean(torch.minimum(
         ratio * advantages,
         ratio.clamp(1 - clip_epsilon, 1 + clip_epsilon) * advantages,
-    ).mean()
-    value = 0.5 * (values - returns).square().mean()
-    entropy_mean = entropy.mean()
+    ))
+    value = 0.5 * mean((values - returns).square())
+    entropy_mean = mean(entropy)
     total = policy + value_coefficient * value - entropy_coefficient * entropy_mean
     return Losses(total, policy, value, entropy_mean)
 
@@ -45,10 +63,12 @@ class PPOOptimizer:
 
     def update(self, rollout: RolloutBuffer, should_stop=lambda: False):
         batch = rollout.flattened()
-        advantages = batch["advantages"]
-        advantages = (advantages - advantages.mean()) / advantages.std(
-            unbiased=False
-        ).clamp_min(1e-8)
+        advantages = torch.where(batch["valid"], batch["advantages"], 0.)
+        weights = batch["valid"].to(advantages.dtype)
+        count = weights.sum().clamp_min(1)
+        average = (advantages * weights).sum() / count
+        variance = ((advantages - average).square() * weights).sum() / count
+        advantages = (advantages - average) / variance.sqrt().clamp_min(1e-8)
         size = advantages.numel()
         totals = torch.zeros(4, device=self.device)
         batches = 0
@@ -64,7 +84,7 @@ class PPOOptimizer:
                 )
                 losses = ppo_loss(
                     log_probs, batch["log_probs"][indices], advantages[indices],
-                    values, batch["returns"][indices], entropy,
+                    values, batch["returns"][indices], entropy, weights=weights[indices],
                     clip_epsilon=self.config.clip_epsilon,
                     value_coefficient=self.config.value_coefficient,
                     entropy_coefficient=self.config.entropy_coefficient,

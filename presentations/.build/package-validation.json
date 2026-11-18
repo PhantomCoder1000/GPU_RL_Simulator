@@ -1,0 +1,12 @@
+﻿{
+    "package_entries":  65,
+    "well_formed_xml":  65,
+    "slides":  13,
+    "slide_order":  "passed",
+    "internal_relationships":  "passed",
+    "native_tables":  2,
+    "native_connectors":  8,
+    "powerpoint_application_opened":  false,
+    "preview_method":  "same positioned slide objects rendered with bundled Sharp",
+    "artifact_tool_available":  false
+}

@@ -18,7 +18,7 @@ def test_bounded_presentation_queue_keeps_latest():
 def test_small_batches_cap_minibatch_without_changing_contract():
     config = presentation_config(1, rollout_length=8)
     assert config.ppo.minibatch_size == 8
-    assert config.ppo.total_transitions == 8 * 64
+    assert config.ppo.total_transitions == 8 * 512
     assert config.environment.map.obstacles
 
 

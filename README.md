@@ -6,6 +6,21 @@ A university research project for a native Windows desktop application.
 CUDA is the primary execution architecture; CPU provides validation and
 benchmark baselines. No performance claims are made before measurement.
 
+## Research attribution and contribution
+
+The project implements established PPO and GAE algorithms. GPU-resident robot
+learning is also established prior work, including Isaac Gym; this application
+uses its own simple 2D PyTorch environment rather than the Isaac Gym simulator.
+The contribution is the project-specific navigation task, desktop integration,
+correctness checks and measured CPU/CUDA comparison on the available hardware.
+This is not a claim of a new reinforcement learning algorithm or the first
+GPU-parallel robot training platform.
+
+See [research references and attribution](docs/references.md) and the
+[scoped originality review](docs/originality_review.md). The project was developed
+with AI assistance in this conversation; any submission should describe that
+assistance according to the university's requirements.
+
 ## Current status: presentation prototype
 
 Implemented:
@@ -27,6 +42,23 @@ deferred. No dependency installation or environment modification is needed.
 ## Launch the presentation
 
     & .\.venv\Scripts\python.exe .\launch_gui.py
+
+Stage 1 adds an optional **Stage 1: dynamic obstacles** scenario in the same
+window. Selecting a scenario resets retained weights. Moving circles are orange;
+static circles remain grey. Every GUI run saves CSV records, configuration,
+checkpoints and PNG/SVG learning curves to a new `experiments/stage1_*` directory.
+The window displays the saved path. The default static scenario and the
+historical single-thread CPU pilot remain available and unchanged.
+
+Fresh dynamic-obstacle training with periodic deterministic evaluation:
+
+    & .\.venv\Scripts\python.exe .\train_ppo.py --config .\config\dynamic_obstacles.json --updates 64 --eval-interval 4 --eval-episodes 128 --balanced-evaluation --stop-on-target
+
+The first measured Stage 1 CUDA run improved deterministic success from 0% to
+75% on the configured map after 1,048,576 transitions. It did not meet the 80%
+criterion. This single-seed result is not held-out generalization or a dynamic
+CPU/GPU speedup result. See [Stage 1 semantics, outputs and acceptance gate](docs/stage1_dynamic_obstacles.md).
+Old static policies cannot be loaded into the changed dynamic observation layout.
 
 Small CUDA PPO smoke run (two updates and deterministic evaluation):
 
@@ -182,7 +214,63 @@ intermediates; performance optimization is deferred until measured.
 
 ## Next task
 
+Stage 2 ordered destinations is described in
+[Stage 2 configuration, semantics and commands](docs/stage2_multiple_destinations.md).
+Choose **Stage 2: ordered destinations** in the existing desktop, or run:
+
+```powershell
+& .\.venv\Scripts\python.exe .\train_ppo.py --config .\config\multiple_destinations.json --balanced-evaluation
+```
+
+This starts a fresh policy and saves a new stage2 run with ordered-route metrics,
+best/final policies and PNG/SVG graphs. The historical pilot benchmark is unchanged.
+Stage 3 (interacting robots) is not implemented or started automatically.
+
 Run the full local suite, the short CUDA PPO smoke command and the desktop
 presentation. Verify Stop/Reset/Save/Load while watching one selected robot.
 Learning quality and training throughput still need measurement. No further
 milestone, benchmark campaign or commit starts automatically.
+
+
+### Stage 3: two interacting robots
+
+Select **Stage 3: two interacting robots** in the existing GUI, or run:
+
+```powershell
+.venv\Scripts\python.exe train_ppo.py --config config/two_robots.json --updates 64 --eval-interval 4 --eval-episodes 32 --balanced-evaluation
+```
+
+N counts independent worlds, with **two collidable robots in each world**.
+Each robot has its own ordered route. Completed robots stop and remain obstacles;
+collisions fail the shared episode; team success requires both routes complete.
+A shared PPO policy uses completion/episode masks and a new checkpoint layout.
+See [Stage 3 semantics, masks and commands](docs/stage3_two_robots.md) and
+[actual validation results](docs/stage3_completion.md). Previous scenario policies
+and historical results remain separate. Stop scope is Stage 3.
+
+
+### Corrected default scenarios: varied starts, goals and obstacles
+
+The GUI/CLI now use 64 validated, obstructed layouts per scenario, resampled per
+world episode. Training uses 48 layouts and validation uses a separate 16.
+Selected-world snapshots carry actual routes, origins and static/moving geometry.
+Restart the GUI and use Reset before fresh training; the old clear-lane 100%
+result does not describe these harder scenarios. The bounded corrected Stage 3
+run achieved 6.25% validation success and missed its target. See
+[the correction, test evidence and learning limitations](docs/varied_layouts.md).
+
+
+### Learned-policy playback and improved validation
+
+Current varied training uses a 512-update ceiling, stronger exploration and
+coordinate-aware shared policies. Stage 3 retains left/right information while
+normalizing rotations. The final bounded run reached **93.75% validation team
+success on 16 held-out layouts**, stopping at 80 updates. The 6.25% result above
+is the earlier baseline. Full results and retained failed iterations are in
+[learning improvement and continuous playback](docs/learning_and_playback.md).
+
+Restart the GUI, select Stage 3 and Load
+`experiments/learning_playback_quadrant_20261027_run1/policy_best_format2.pt`.
+Loading or naturally finishing training starts inference-only playback. Stop
+Playback and Reset remain responsive; training counters/files do not grow.
+Cumulative training and deterministic validation success are labeled separately.

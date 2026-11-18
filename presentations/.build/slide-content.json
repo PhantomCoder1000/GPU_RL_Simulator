@@ -1,0 +1,1583 @@
+[
+  {
+    "title": "Title",
+    "bg": "102C40",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "GPU-Accelerated\nAutonomous Robot Training\nand Simulation Platform",
+        "x": 64,
+        "y": 104,
+        "w": 1150,
+        "h": 264,
+        "size": 60,
+        "color": "FFFFFF",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Using Parallel Reinforcement Learning",
+        "x": 68,
+        "y": 399,
+        "w": 1130,
+        "h": 70,
+        "size": 34,
+        "color": "75D8CF",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "University GPU Computing Project",
+        "x": 68,
+        "y": 556,
+        "w": 1130,
+        "h": 38,
+        "size": 25,
+        "color": "CCDDE7",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Project title and scope supplied by the project team. Native Windows desktop research platform. CUDA is the primary architecture."
+  },
+  {
+    "title": "Team Members",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Team Members",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "table",
+        "rows": [
+          [
+            "Member name",
+            "Roll number"
+          ],
+          [
+            "[Member 1]",
+            "[Roll number]"
+          ],
+          [
+            "[Member 2]",
+            "[Roll number]"
+          ],
+          [
+            "[Member 3]",
+            "[Roll number]"
+          ],
+          [
+            "[Member 4]",
+            "[Roll number]"
+          ]
+        ],
+        "x": 64,
+        "y": 151,
+        "w": 1150,
+        "h": 325,
+        "rowHeight": 65,
+        "widths": [
+          0.65,
+          0.35
+        ]
+      },
+      {
+        "kind": "text",
+        "value": "Department / University: [Add details]",
+        "x": 64,
+        "y": 511,
+        "w": 1150,
+        "h": 44,
+        "size": 28,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Project Guide: [Add name and designation]",
+        "x": 64,
+        "y": 575,
+        "w": 1150,
+        "h": 44,
+        "size": 28,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Editable placeholders. Replace or remove member rows to match the actual team. No team identities or institutional details have been assumed."
+  },
+  {
+    "title": "Introduction",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Introduction",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Autonomous navigation",
+        "x": 64,
+        "y": 150,
+        "w": 532,
+        "h": 52,
+        "size": 34,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "A circular robot moves through a 2D world to reach a target while avoiding obstacles and map boundaries.",
+        "x": 64,
+        "y": 222,
+        "w": 530,
+        "h": 166,
+        "size": 32,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Reinforcement learning",
+        "x": 680,
+        "y": 150,
+        "w": 530,
+        "h": 52,
+        "size": 34,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "PPO learns a movement policy from observations, rewards and completed episodes. Many environments collect experience in parallel.",
+        "x": 680,
+        "y": 222,
+        "w": 530,
+        "h": 225,
+        "size": 32,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "The desktop application connects a live robot view to a separate CUDA training process.",
+        "x": 64,
+        "y": 527,
+        "w": 1140,
+        "h": 88,
+        "size": 30,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: README.md; docs/architecture.md. PPO background: Schulman et al., Proximal Policy Optimization Algorithms, 2017, https://arxiv.org/abs/1707.06347. The simulated robot has no inertia or heading and uses nine discrete actions."
+  },
+  {
+    "title": "Problem statement",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Problem statement",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "How does GPU parallel execution improve environment-step throughput and training time compared with CPU execution?",
+        "x": 64,
+        "y": 155,
+        "w": 1138,
+        "h": 195,
+        "size": 42,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Simulation comparison",
+        "x": 64,
+        "y": 404,
+        "w": 525,
+        "h": 48,
+        "size": 30,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Measure batched CPU and CUDA environments under equivalent workloads.",
+        "x": 64,
+        "y": 463,
+        "w": 525,
+        "h": 127,
+        "size": 30,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Learning comparison",
+        "x": 682,
+        "y": 404,
+        "w": 525,
+        "h": 48,
+        "size": 30,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Evaluate policy quality separately from raw simulation throughput.",
+        "x": 682,
+        "y": 463,
+        "w": 525,
+        "h": 127,
+        "size": 30,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Core research question supplied by the user. docs/benchmark_protocol.md separates environment-only, end-to-end PPO, and learning-quality comparisons. Current pilot proves measured environment throughput only. A measured training-time comparison remains pending."
+  },
+  {
+    "title": "Motivation",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Motivation",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "5",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Collect more robot experience by stepping many independent environments together.",
+        "x": 64,
+        "y": 149,
+        "w": 1130,
+        "h": 102,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Study where parallel simulation outweighs CUDA dispatch overhead.",
+        "x": 64,
+        "y": 265,
+        "w": 1130,
+        "h": 102,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Keep simulation and PPO tensors on the GPU to reduce host transfers.",
+        "x": 64,
+        "y": 381,
+        "w": 1130,
+        "h": 102,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Use a responsive desktop view to explain robot behavior during training.",
+        "x": 64,
+        "y": 497,
+        "w": 1130,
+        "h": 102,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: docs/architecture.md and docs/benchmark_protocol.md. Transfer reduction is an architecture goal, not a quantified performance claim. At small batches the supplied pilot records slower CUDA throughput."
+  },
+  {
+    "title": "Existing system",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Existing system",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "6",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Comparison baseline",
+        "x": 64,
+        "y": 147,
+        "w": 1120,
+        "h": 58,
+        "size": 36,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "An independent scalar environment provides a correctness oracle.",
+        "x": 64,
+        "y": 229,
+        "w": 1130,
+        "h": 88,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "A batched PyTorch CPU environment runs the same navigation rules.",
+        "x": 64,
+        "y": 331,
+        "w": 1130,
+        "h": 88,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "A CPU-simulation / GPU-policy arrangement requires observation and action transfers across devices.",
+        "x": 64,
+        "y": 433,
+        "w": 1130,
+        "h": 88,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "The measured pilot uses the batched CPU backend with one selected CPU thread.",
+        "x": 64,
+        "y": 535,
+        "w": 1130,
+        "h": 88,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: docs/architecture.md, docs/benchmark_protocol.md, config/presentation_pilot.json. The CPU-simulation/GPU-policy arrangement is a comparison pattern and is not claimed as the implemented product training mode or a measured workload. The scalar oracle is not the headline CPU baseline."
+  },
+  {
+    "title": "Drawbacks",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Drawbacks",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "7",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Baseline and comparison limitations",
+        "x": 64,
+        "y": 146,
+        "w": 1130,
+        "h": 54,
+        "size": 34,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "CPU simulation limits sample collection throughput in the measured large-batch pilot.",
+        "x": 64,
+        "y": 222,
+        "w": 1130,
+        "h": 91,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Moving observations and actions between CPU and GPU adds transfer and synchronization work.",
+        "x": 64,
+        "y": 327,
+        "w": 1130,
+        "h": 91,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Small batches do not guarantee acceleration: CUDA is slower at N = 1, 64 and 256 in this pilot.",
+        "x": 64,
+        "y": 432,
+        "w": 1130,
+        "h": 91,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "A single-thread CPU comparison does not establish speedup against an optimized multicore baseline.",
+        "x": 64,
+        "y": 537,
+        "w": 1130,
+        "h": 91,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: supplied pilot measurements and config/presentation_pilot.json; docs/benchmark_protocol.md. GPU/CPU throughput ratios at N=1,64,256 are 0.270,0.446,0.783. This identifies measured outcomes, not a profiling-based attribution of all overhead."
+  },
+  {
+    "title": "Proposed system",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Proposed system",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "8",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Native PySide6 desktop interface with a separate spawned compute worker.",
+        "x": 64,
+        "y": 151,
+        "w": 1130,
+        "h": 105,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Vectorized PyTorch CUDA simulation keeps robot state, collision checks and masked resets on device.",
+        "x": 64,
+        "y": 270,
+        "w": 1130,
+        "h": 105,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "GPU PPO keeps observations, actions, rollout storage, GAE and optimization on CUDA.",
+        "x": 64,
+        "y": 389,
+        "w": 1130,
+        "h": 105,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "CPU parity tests and an independent scalar oracle validate shared environment semantics.",
+        "x": 64,
+        "y": 508,
+        "w": 1130,
+        "h": 105,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "The GUI renders one selected environment while training remains batched.",
+        "x": 64,
+        "y": 621,
+        "w": 1130,
+        "h": 35,
+        "size": 24,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: docs/architecture.md, README.md. GUI widgets stay on the main Qt thread. The worker owns CUDA. Transfers for selected previews and aggregate reports occur at bounded reporting intervals. Individual-environment Python loops and per-step host tensor reads are excluded from the CUDA simulation hot path."
+  },
+  {
+    "title": "Block Diagram",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Block Diagram",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "9",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "rect",
+        "x": 383,
+        "y": 160,
+        "w": 833,
+        "h": 412,
+        "fill": "EAF1F3",
+        "stroke": "B9CDD7"
+      },
+      {
+        "kind": "text",
+        "value": "Compute worker: CUDA tensors and PPO",
+        "x": 410,
+        "y": 172,
+        "w": 778,
+        "h": 42,
+        "size": 27,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "rect",
+        "x": 64,
+        "y": 235,
+        "w": 258,
+        "h": 170,
+        "fill": "FFFFFF",
+        "stroke": "087F8C"
+      },
+      {
+        "kind": "text",
+        "value": "PySide6 GUI\nControls and one\nrobot preview",
+        "x": 81,
+        "y": 260,
+        "w": 225,
+        "h": 119,
+        "size": 27,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "line",
+        "x1": 322,
+        "y1": 283,
+        "x2": 408,
+        "y2": 283,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "text",
+        "value": "Commands",
+        "x": 321,
+        "y": 244,
+        "w": 87,
+        "h": 32,
+        "size": 17,
+        "color": "526C7B",
+        "bold": false,
+        "align": "ctr"
+      },
+      {
+        "kind": "line",
+        "x1": 408,
+        "y1": 355,
+        "x2": 322,
+        "y2": 355,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "text",
+        "value": "Metrics / preview",
+        "x": 311,
+        "y": 376,
+        "w": 110,
+        "h": 55,
+        "size": 17,
+        "color": "526C7B",
+        "bold": false,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 410,
+        "y": 238,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "State and\nobservations",
+        "x": 422,
+        "y": 253,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 687,
+        "y": 238,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "Actor / critic\nActions",
+        "x": 699,
+        "y": 253,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 964,
+        "y": 238,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "Batched\nsimulation step",
+        "x": 976,
+        "y": 253,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 964,
+        "y": 421,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "Rewards and\nrollout buffer",
+        "x": 976,
+        "y": 436,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 687,
+        "y": 421,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "GAE\nAdvantages",
+        "x": 699,
+        "y": 436,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "rect",
+        "x": 410,
+        "y": 421,
+        "w": 220,
+        "h": 105,
+        "fill": "FFFFFF",
+        "stroke": "87AAB7"
+      },
+      {
+        "kind": "text",
+        "value": "PPO update\nPolicy weights",
+        "x": 422,
+        "y": 436,
+        "w": 196,
+        "h": 75,
+        "size": 24,
+        "color": "102C40",
+        "bold": true,
+        "align": "ctr"
+      },
+      {
+        "kind": "line",
+        "x1": 630,
+        "y1": 290,
+        "x2": 687,
+        "y2": 290,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "line",
+        "x1": 907,
+        "y1": 290,
+        "x2": 964,
+        "y2": 290,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "line",
+        "x1": 1074,
+        "y1": 343,
+        "x2": 1074,
+        "y2": 421,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "line",
+        "x1": 964,
+        "y1": 474,
+        "x2": 907,
+        "y2": 474,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "line",
+        "x1": 687,
+        "y1": 474,
+        "x2": 630,
+        "y2": 474,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "line",
+        "x1": 520,
+        "y1": 421,
+        "x2": 520,
+        "y2": 343,
+        "color": "087F8C",
+        "arrow": true
+      },
+      {
+        "kind": "text",
+        "value": "Next\nrollout",
+        "x": 543,
+        "y": 357,
+        "w": 120,
+        "h": 57,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "ctr"
+      },
+      {
+        "kind": "text",
+        "value": "CPU validation and environment benchmarks run separately.",
+        "x": 64,
+        "y": 598,
+        "w": 1135,
+        "h": 40,
+        "size": 27,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "File storage: configuration JSON, raw benchmark CSV and policy weights",
+        "x": 64,
+        "y": 641,
+        "w": 1135,
+        "h": 33,
+        "size": 24,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Source: docs/architecture.md. Editable native PowerPoint rectangles, text and directed lines. The snake flow summarizes device-resident collection and optimization. The optimized policy supplies the next rollout inference. CPU validation and headless environment benchmarks are separate workflows, not stages inside CUDA training. GUI snapshots are bounded explicit transfers. Storage operations run outside the per-step simulation loop."
+  },
+  {
+    "title": "Requirements",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Requirements",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "10",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Hardware",
+        "x": 64,
+        "y": 148,
+        "w": 510,
+        "h": 54,
+        "size": 34,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Windows computer\nNVIDIA GeForce RTX 4060 Laptop GPU\nWorking CUDA-capable driver",
+        "x": 64,
+        "y": 224,
+        "w": 535,
+        "h": 184,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Software",
+        "x": 680,
+        "y": 148,
+        "w": 534,
+        "h": 54,
+        "size": 34,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Python 3.11 and existing .venv\nPyTorch with CUDA\nPySide6 and NumPy\npytest and Git",
+        "x": 680,
+        "y": 224,
+        "w": 530,
+        "h": 233,
+        "size": 31,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Research requirements",
+        "x": 64,
+        "y": 488,
+        "w": 1134,
+        "h": 48,
+        "size": 32,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Reproducible configurations, CPU/CUDA parity tests, synchronized timing, raw results and honest evaluation metrics.",
+        "x": 64,
+        "y": 550,
+        "w": 1134,
+        "h": 89,
+        "size": 29,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Source: user-supplied local development environment and README.md. Additional configured analysis tools include Pandas, Matplotlib and PyQtGraph. They are not required to explain the scoped presentation prototype. Capacity at each environment count requires measurement. No new package installation or virtual-environment change is proposed."
+  },
+  {
+    "title": "Methodology / Models",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Methodology / Models",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "11",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Navigation environment",
+        "x": 64,
+        "y": 145,
+        "w": 552,
+        "h": 48,
+        "size": 31,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "6 × 6 presentation map with two circular obstacles\nNine discrete actions, including wait\nNormalized robot, target and obstacle observations\nSuccess only within goal radius 0.25",
+        "x": 64,
+        "y": 210,
+        "w": 557,
+        "h": 230,
+        "size": 26,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "PPO actor / critic",
+        "x": 680,
+        "y": 145,
+        "w": 532,
+        "h": 48,
+        "size": 31,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Two shared 128-unit tanh layers\nCategorical policy and scalar value head\nGAE, normalized advantages and clipped PPO\nValue loss, entropy bonus and gradient clipping",
+        "x": 680,
+        "y": 210,
+        "w": 530,
+        "h": 198,
+        "size": 26,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Validation protocol",
+        "x": 64,
+        "y": 455,
+        "w": 1138,
+        "h": 46,
+        "size": 31,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "256 environments, 64-step rollouts, 4 PPO epochs, minibatch 1024\nLearning rate 0.0003, entropy coefficient 0.002\nDeterministic evaluation every 4 updates and best-policy saving",
+        "x": 64,
+        "y": 515,
+        "w": 1138,
+        "h": 130,
+        "size": 27,
+        "color": "244559",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Benchmark: warmup, repeated blocks, CUDA sync at block boundaries",
+        "x": 64,
+        "y": 665,
+        "w": 1090,
+        "h": 30,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Sources: config/learning_validation.json; src/gpu_robot_platform/rl/network.py; docs/learning_diagnosis.md; https://arxiv.org/abs/1707.06347; https://arxiv.org/abs/1506.02438. Presentation reward = 8 * normalized distance progress - 0.01 + 5 * success - 2 * collision. GAE bootstraps time-limit truncation from the pre-reset final observation, while true termination has no bootstrap. Both episode endings stop recurrence. Validation uses 128 episodes balanced across 16 start/target pairs. Target >=80% is a validation goal, not an achieved result. Environment benchmarking remains separate: paired workloads, setup excluded, warmup, repeats, synchronization at timing-block boundaries, raw CSV and metadata."
+  },
+  {
+    "title": "Conclusion",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "Conclusion",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "12",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "Pilot benchmark — single-thread CPU baseline",
+        "x": 64,
+        "y": 139,
+        "w": 1135,
+        "h": 46,
+        "size": 30,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "table",
+        "rows": [
+          [
+            "Environments",
+            "CPU env steps/s",
+            "GPU env steps/s",
+            "Speedup"
+          ],
+          [
+            "1",
+            "3,111",
+            "840",
+            "0.270x"
+          ],
+          [
+            "64",
+            "115,825",
+            "51,698",
+            "0.446x"
+          ],
+          [
+            "256",
+            "254,066",
+            "198,975",
+            "0.783x"
+          ],
+          [
+            "1,024",
+            "312,064",
+            "864,713",
+            "2.771x"
+          ],
+          [
+            "4,096",
+            "335,488",
+            "2,203,673",
+            "6.569x"
+          ]
+        ],
+        "x": 64,
+        "y": 209,
+        "w": 1150,
+        "h": 324,
+        "rowHeight": 54,
+        "widths": [
+          0.24,
+          0.26,
+          0.28,
+          0.22
+        ]
+      },
+      {
+        "kind": "text",
+        "value": "At 4,096 environments, CUDA reaches 6.569x pilot throughput.",
+        "x": 64,
+        "y": 552,
+        "w": 1142,
+        "h": 70,
+        "size": 30,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "PPO convergence and training-time speedup still require measured validation.",
+        "x": 64,
+        "y": 636,
+        "w": 1142,
+        "h": 35,
+        "size": 25,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Source: config/presentation_pilot.json, provenance: user-verified environment-only pilot supplied 2026-10-07, NVIDIA GeForce RTX 4060 Laptop GPU, CPU threads=1. Saved original pilot artifact: experiments/environment_benchmark_20261007T011230_387458Z. Numbers preserve user-verified rounding. Speedup is GPU/CPU environment steps per second, or CPU/GPU elapsed time for equivalent work. This is not a multicore CPU or PPO training-speedup claim. Earlier simulation-stage local tests:195 passed,1 skipped,0 failed. The latest presentation learning-validation configuration has no supplied convergence measurement."
+  },
+  {
+    "title": "References",
+    "bg": "F5F7F8",
+    "objects": [
+      {
+        "kind": "text",
+        "value": "References",
+        "x": 64,
+        "y": 44,
+        "w": 1150,
+        "h": 64,
+        "size": 46,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "13",
+        "x": 1180,
+        "y": 669,
+        "w": 38,
+        "h": 26,
+        "size": 18,
+        "color": "526C7B",
+        "bold": false,
+        "align": "r"
+      },
+      {
+        "kind": "text",
+        "value": "1",
+        "x": 64,
+        "y": 147,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Schulman et al. (2017), Proximal Policy Optimization Algorithms",
+        "x": 111,
+        "y": 147,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "https://arxiv.org/abs/1707.06347",
+        "x": 111,
+        "y": 183,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "x": 64,
+        "y": 228,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Schulman et al. (2015), Generalized Advantage Estimation",
+        "x": 111,
+        "y": 228,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "https://arxiv.org/abs/1506.02438",
+        "x": 111,
+        "y": 264,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "x": 64,
+        "y": 309,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "PyTorch documentation, CUDA semantics",
+        "x": 111,
+        "y": 309,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "https://docs.pytorch.org/docs/stable/notes/cuda.html",
+        "x": 111,
+        "y": 345,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "x": 64,
+        "y": 390,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Qt for Python documentation",
+        "x": 111,
+        "y": 390,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "https://doc.qt.io/qtforpython-6/",
+        "x": 111,
+        "y": 426,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "5",
+        "x": 64,
+        "y": 471,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Project architecture and benchmark protocol",
+        "x": 111,
+        "y": 471,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "docs/architecture.md and docs/benchmark_protocol.md",
+        "x": 111,
+        "y": 507,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "6",
+        "x": 64,
+        "y": 552,
+        "w": 40,
+        "h": 38,
+        "size": 25,
+        "color": "087F8C",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "Project pilot results and learning-validation configuration",
+        "x": 111,
+        "y": 552,
+        "w": 1098,
+        "h": 34,
+        "size": 25,
+        "color": "102C40",
+        "bold": true,
+        "align": "l"
+      },
+      {
+        "kind": "text",
+        "value": "config/presentation_pilot.json and config/learning_validation.json",
+        "x": 111,
+        "y": 588,
+        "w": 1098,
+        "h": 31,
+        "size": 21,
+        "color": "526C7B",
+        "bold": false,
+        "align": "l"
+      }
+    ],
+    "notes": "Primary references verified against their official source pages on 2026-10-07. The title of the GAE paper is High-Dimensional Continuous Control Using Generalized Advantage Estimation. Project evidence comes from repository docs and user-verified pilot results. No image assets or external image attribution."
+  }
+]

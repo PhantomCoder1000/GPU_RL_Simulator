@@ -1,0 +1,737 @@
+[
+  {
+    "slide": 1,
+    "text": "GPU-Accelerated\nAutonomous Robot Training\nand Simulation Platform",
+    "lines": 3,
+    "height": 264,
+    "estimatedHeight": 215.334
+  },
+  {
+    "slide": 1,
+    "text": "Using Parallel Reinforcement Learning",
+    "lines": 1,
+    "height": 70,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 1,
+    "text": "University GPU Computing Project",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 2,
+    "text": "Team Members",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 2,
+    "text": "2",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 2,
+    "text": "Department / University: [Add details]",
+    "lines": 1,
+    "height": 44,
+    "estimatedHeight": 30.800000000000004
+  },
+  {
+    "slide": 2,
+    "text": "Project Guide: [Add name and designation]",
+    "lines": 1,
+    "height": 44,
+    "estimatedHeight": 30.800000000000004
+  },
+  {
+    "slide": 3,
+    "text": "Introduction",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 3,
+    "text": "3",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 3,
+    "text": "Autonomous navigation",
+    "lines": 1,
+    "height": 52,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 3,
+    "text": "A circular robot moves through a 2D world to reach a target while avoi",
+    "lines": 4,
+    "height": 166,
+    "estimatedHeight": 166.80100000000002
+  },
+  {
+    "slide": 3,
+    "text": "Reinforcement learning",
+    "lines": 1,
+    "height": 52,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 3,
+    "text": "PPO learns a movement policy from observations, rewards and completed ",
+    "lines": 5,
+    "height": 225,
+    "estimatedHeight": 210.66800000000003
+  },
+  {
+    "slide": 3,
+    "text": "The desktop application connects a live robot view to a separate CUDA ",
+    "lines": 2,
+    "height": 88,
+    "estimatedHeight": 74.667
+  },
+  {
+    "slide": 4,
+    "text": "Problem statement",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 4,
+    "text": "4",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 4,
+    "text": "How does GPU parallel execution improve environment-step throughput an",
+    "lines": 3,
+    "height": 195,
+    "estimatedHeight": 155.934
+  },
+  {
+    "slide": 4,
+    "text": "Simulation comparison",
+    "lines": 1,
+    "height": 48,
+    "estimatedHeight": 33
+  },
+  {
+    "slide": 4,
+    "text": "Measure batched CPU and CUDA environments under equivalent workloads.",
+    "lines": 3,
+    "height": 127,
+    "estimatedHeight": 116.334
+  },
+  {
+    "slide": 4,
+    "text": "Learning comparison",
+    "lines": 1,
+    "height": 48,
+    "estimatedHeight": 33
+  },
+  {
+    "slide": 4,
+    "text": "Evaluate policy quality separately from raw simulation throughput.",
+    "lines": 2,
+    "height": 127,
+    "estimatedHeight": 74.667
+  },
+  {
+    "slide": 5,
+    "text": "Motivation",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 5,
+    "text": "5",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 5,
+    "text": "Collect more robot experience by stepping many independent environment",
+    "lines": 2,
+    "height": 102,
+    "estimatedHeight": 76.867
+  },
+  {
+    "slide": 5,
+    "text": "Study where parallel simulation outweighs CUDA dispatch overhead.",
+    "lines": 1,
+    "height": 102,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 5,
+    "text": "Keep simulation and PPO tensors on the GPU to reduce host transfers.",
+    "lines": 1,
+    "height": 102,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 5,
+    "text": "Use a responsive desktop view to explain robot behavior during trainin",
+    "lines": 1,
+    "height": 102,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 6,
+    "text": "Existing system",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 6,
+    "text": "6",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 6,
+    "text": "Comparison baseline",
+    "lines": 1,
+    "height": 58,
+    "estimatedHeight": 39.6
+  },
+  {
+    "slide": 6,
+    "text": "An independent scalar environment provides a correctness oracle.",
+    "lines": 1,
+    "height": 88,
+    "estimatedHeight": 31.9
+  },
+  {
+    "slide": 6,
+    "text": "A batched PyTorch CPU environment runs the same navigation rules.",
+    "lines": 1,
+    "height": 88,
+    "estimatedHeight": 31.9
+  },
+  {
+    "slide": 6,
+    "text": "A CPU-simulation / GPU-policy arrangement requires observation and act",
+    "lines": 2,
+    "height": 88,
+    "estimatedHeight": 72.467
+  },
+  {
+    "slide": 6,
+    "text": "The measured pilot uses the batched CPU backend with one selected CPU ",
+    "lines": 1,
+    "height": 88,
+    "estimatedHeight": 31.9
+  },
+  {
+    "slide": 7,
+    "text": "Drawbacks",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 7,
+    "text": "7",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 7,
+    "text": "Baseline and comparison limitations",
+    "lines": 1,
+    "height": 54,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 7,
+    "text": "CPU simulation limits sample collection throughput in the measured lar",
+    "lines": 1,
+    "height": 91,
+    "estimatedHeight": 31.9
+  },
+  {
+    "slide": 7,
+    "text": "Moving observations and actions between CPU and GPU adds transfer and ",
+    "lines": 2,
+    "height": 91,
+    "estimatedHeight": 72.467
+  },
+  {
+    "slide": 7,
+    "text": "Small batches do not guarantee acceleration: CUDA is slower at N = 1, ",
+    "lines": 2,
+    "height": 91,
+    "estimatedHeight": 72.467
+  },
+  {
+    "slide": 7,
+    "text": "A single-thread CPU comparison does not establish speedup against an o",
+    "lines": 2,
+    "height": 91,
+    "estimatedHeight": 72.467
+  },
+  {
+    "slide": 8,
+    "text": "Proposed system",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 8,
+    "text": "8",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 8,
+    "text": "Native PySide6 desktop interface with a separate spawned compute worke",
+    "lines": 1,
+    "height": 105,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 8,
+    "text": "Vectorized PyTorch CUDA simulation keeps robot state, collision checks",
+    "lines": 2,
+    "height": 105,
+    "estimatedHeight": 76.867
+  },
+  {
+    "slide": 8,
+    "text": "GPU PPO keeps observations, actions, rollout storage, GAE and optimiza",
+    "lines": 2,
+    "height": 105,
+    "estimatedHeight": 76.867
+  },
+  {
+    "slide": 8,
+    "text": "CPU parity tests and an independent scalar oracle validate shared envi",
+    "lines": 2,
+    "height": 105,
+    "estimatedHeight": 76.867
+  },
+  {
+    "slide": 8,
+    "text": "The GUI renders one selected environment while training remains batche",
+    "lines": 1,
+    "height": 35,
+    "estimatedHeight": 26.4
+  },
+  {
+    "slide": 9,
+    "text": "Block Diagram",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 9,
+    "text": "9",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 9,
+    "text": "Compute worker: CUDA tensors and PPO",
+    "lines": 1,
+    "height": 42,
+    "estimatedHeight": 29.700000000000003
+  },
+  {
+    "slide": 9,
+    "text": "PySide6 GUI\nControls and one\nrobot preview",
+    "lines": 3,
+    "height": 119,
+    "estimatedHeight": 106.43400000000001
+  },
+  {
+    "slide": 9,
+    "text": "Commands",
+    "lines": 1,
+    "height": 32,
+    "estimatedHeight": 18.700000000000003
+  },
+  {
+    "slide": 9,
+    "text": "Metrics / preview",
+    "lines": 2,
+    "height": 55,
+    "estimatedHeight": 46.06700000000001
+  },
+  {
+    "slide": 9,
+    "text": "State and\nobservations",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "Actor / critic\nActions",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "Batched\nsimulation step",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "Rewards and\nrollout buffer",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "GAE\nAdvantages",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "PPO update\nPolicy weights",
+    "lines": 2,
+    "height": 75,
+    "estimatedHeight": 61.467
+  },
+  {
+    "slide": 9,
+    "text": "Next\nrollout",
+    "lines": 2,
+    "height": 57,
+    "estimatedHeight": 48.266999999999996
+  },
+  {
+    "slide": 9,
+    "text": "CPU validation and environment benchmarks run separately.",
+    "lines": 1,
+    "height": 40,
+    "estimatedHeight": 29.700000000000003
+  },
+  {
+    "slide": 9,
+    "text": "File storage: configuration JSON, raw benchmark CSV and policy weights",
+    "lines": 1,
+    "height": 33,
+    "estimatedHeight": 26.4
+  },
+  {
+    "slide": 10,
+    "text": "Requirements",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 10,
+    "text": "10",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 10,
+    "text": "Hardware",
+    "lines": 1,
+    "height": 54,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 10,
+    "text": "Windows computer\nNVIDIA GeForce RTX 4060 Laptop GPU\nWorking CUDA-capab",
+    "lines": 4,
+    "height": 184,
+    "estimatedHeight": 162.401
+  },
+  {
+    "slide": 10,
+    "text": "Software",
+    "lines": 1,
+    "height": 54,
+    "estimatedHeight": 37.400000000000006
+  },
+  {
+    "slide": 10,
+    "text": "Python 3.11 and existing .venv\nPyTorch with CUDA\nPySide6 and NumPy\npyt",
+    "lines": 4,
+    "height": 233,
+    "estimatedHeight": 162.401
+  },
+  {
+    "slide": 10,
+    "text": "Research requirements",
+    "lines": 1,
+    "height": 48,
+    "estimatedHeight": 35.2
+  },
+  {
+    "slide": 10,
+    "text": "Reproducible configurations, CPU/CUDA parity tests, synchronized timin",
+    "lines": 2,
+    "height": 89,
+    "estimatedHeight": 72.467
+  },
+  {
+    "slide": 11,
+    "text": "Methodology / Models",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 11,
+    "text": "11",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 11,
+    "text": "Navigation environment",
+    "lines": 1,
+    "height": 48,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 11,
+    "text": "6 × 6 presentation map with two circular obstacles\nNine discrete actio",
+    "lines": 6,
+    "height": 230,
+    "estimatedHeight": 214.93500000000003
+  },
+  {
+    "slide": 11,
+    "text": "PPO actor / critic",
+    "lines": 1,
+    "height": 48,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 11,
+    "text": "Two shared 128-unit tanh layers\nCategorical policy and scalar value he",
+    "lines": 5,
+    "height": 198,
+    "estimatedHeight": 177.668
+  },
+  {
+    "slide": 11,
+    "text": "Validation protocol",
+    "lines": 1,
+    "height": 46,
+    "estimatedHeight": 34.1
+  },
+  {
+    "slide": 11,
+    "text": "256 environments, 64-step rollouts, 4 PPO epochs, minibatch 1024\nLearn",
+    "lines": 3,
+    "height": 130,
+    "estimatedHeight": 106.43400000000001
+  },
+  {
+    "slide": 11,
+    "text": "Benchmark: warmup, repeated blocks, CUDA sync at block boundaries",
+    "lines": 1,
+    "height": 30,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 12,
+    "text": "Conclusion",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 12,
+    "text": "12",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 12,
+    "text": "Pilot benchmark — single-thread CPU baseline",
+    "lines": 1,
+    "height": 46,
+    "estimatedHeight": 33
+  },
+  {
+    "slide": 12,
+    "text": "At 4,096 environments, CUDA reaches 6.569x pilot throughput.",
+    "lines": 1,
+    "height": 70,
+    "estimatedHeight": 33
+  },
+  {
+    "slide": 12,
+    "text": "PPO convergence and training-time speedup still require measured valid",
+    "lines": 1,
+    "height": 35,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "References",
+    "lines": 1,
+    "height": 64,
+    "estimatedHeight": 50.6
+  },
+  {
+    "slide": 13,
+    "text": "13",
+    "lines": 1,
+    "height": 26,
+    "estimatedHeight": 19.799999999999997
+  },
+  {
+    "slide": 13,
+    "text": "1",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "Schulman et al. (2017), Proximal Policy Optimization Algorithms",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "https://arxiv.org/abs/1707.06347",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 13,
+    "text": "2",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "Schulman et al. (2015), Generalized Advantage Estimation",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "https://arxiv.org/abs/1506.02438",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 13,
+    "text": "3",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "PyTorch documentation, CUDA semantics",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "https://docs.pytorch.org/docs/stable/notes/cuda.html",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 13,
+    "text": "4",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "Qt for Python documentation",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "https://doc.qt.io/qtforpython-6/",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 13,
+    "text": "5",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "Project architecture and benchmark protocol",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "docs/architecture.md and docs/benchmark_protocol.md",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  },
+  {
+    "slide": 13,
+    "text": "6",
+    "lines": 1,
+    "height": 38,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "Project pilot results and learning-validation configuration",
+    "lines": 1,
+    "height": 34,
+    "estimatedHeight": 27.5
+  },
+  {
+    "slide": 13,
+    "text": "config/presentation_pilot.json and config/learning_validation.json",
+    "lines": 1,
+    "height": 31,
+    "estimatedHeight": 23.1
+  }
+]

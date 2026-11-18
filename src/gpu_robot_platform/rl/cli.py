@@ -5,7 +5,10 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-from gpu_robot_platform.application.presentation_config import presentation_config
+from gpu_robot_platform.application.presentation_config import (
+    presentation_config, presentation_environment, dynamic_presentation_environment,
+    route_presentation_environment, team_presentation_environment,
+)
 from gpu_robot_platform.config.codec import config_to_dict, load_config
 from gpu_robot_platform.config.schema import Backend, DeviceConfig, RunPurpose
 
@@ -13,6 +16,8 @@ from gpu_robot_platform.config.schema import Backend, DeviceConfig, RunPurpose
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, help="Strict experiment JSON; enables validation")
+    parser.add_argument("--scenario", choices=("static", "dynamic", "route", "team"), help="Override the navigation scenario")
+    parser.add_argument("--output", type=Path, help="New run directory; existing directories are rejected")
     parser.add_argument("--num-envs", type=int)
     parser.add_argument("--rollout-length", type=int)
     parser.add_argument("--epochs", type=int)
@@ -54,11 +59,16 @@ def build_training_config(args):
             epochs=selected(args.epochs, 4 if validation else 2),
             minibatch_size=selected(args.minibatch_size, 1024 if validation else 512),
             learning_rate=selected(args.learning_rate, 0.0003),
-            updates=selected(args.updates, 64 if validation else 2),
+            updates=selected(args.updates, 512 if validation else 2),
             seed=selected(args.seed, 0), device_index=selected(args.device_index, 0),
         )
     if base.purpose is not RunPurpose.TRAINING or base.device.backend is not Backend.CUDA:
         raise ValueError("PPO commands require a CUDA training configuration")
+    if args.scenario:
+        factories = {"static": presentation_environment, "dynamic": dynamic_presentation_environment,
+                     "route": route_presentation_environment, "team": team_presentation_environment}
+        from gpu_robot_platform.environments.scenario_layouts import varied_environment
+        base = replace(base, environment=varied_environment(args.scenario))
     count = selected(args.num_envs, base.num_envs)
     horizon = selected(args.rollout_length, base.ppo.rollout_horizon)
     if count < 1 or horizon < 1:
@@ -84,7 +94,8 @@ def build_training_config(args):
         ),
     )
     if args.balanced_evaluation:
-        pairs = len(config.environment.map.start_pool) * len(config.environment.map.target_pool)
+        pairs = len(config.environment.episode_layouts)//4 if config.environment.episode_layouts else 1 if config.environment.team else len(config.environment.map.start_pool) * (1 if config.environment.route
+                                                        else len(config.environment.map.target_pool))
         if config.evaluation.episodes % pairs:
             raise ValueError("balanced eval-episodes must be a multiple of reset-pair count")
     return config, updates, validation
@@ -97,7 +108,7 @@ def main(argv=None) -> int:
         config, updates, validation = build_training_config(args)
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    environment = evaluation_environment = None
+    environment = evaluation_environment = trainer = results = None
     try:
         import torch
 
@@ -105,6 +116,7 @@ def main(argv=None) -> int:
         from gpu_robot_platform.rl.checkpoint import load_model, save_model
         from gpu_robot_platform.rl.evaluation import evaluate
         from gpu_robot_platform.rl.trainer import PPOTrainer
+        from gpu_robot_platform.storage.run_results import RunResults
 
         environment = CUDAEnvironment(
             config.environment, config.num_envs, seed=config.seed,
@@ -112,6 +124,10 @@ def main(argv=None) -> int:
         )
         model = load_model(args.load, environment.device) if args.load else None
         trainer = PPOTrainer(environment, config.ppo, seed=config.seed, model=model)
+        results = RunResults(Path(__file__).resolve().parents[3], config, trainer.device,
+                             origin="headless-validation" if validation else "headless-smoke",
+                             fresh_policy=not bool(args.load), output=args.output)
+        print(json.dumps({"event": "results_directory", "path": str(results.directory)}), flush=True)
         evaluation_environment = CUDAEnvironment(
             config.environment, config.evaluation.episodes, seed=config.seed + 123,
             device_index=config.device.index,
@@ -126,28 +142,48 @@ def main(argv=None) -> int:
             result = train_with_validation(
                 trainer, evaluation_environment, updates=updates,
                 eval_interval=config.evaluation.interval_updates,
-                best_path=args.save_best or args.save or Path("models/presentation_learning_best.pt"),
+                best_path=args.save_best or args.save or results.directory / "policy_best.pt",
                 eval_seed=config.seed + 123, balanced_resets=args.balanced_evaluation,
                 threshold=config.evaluation.success_threshold,
                 sustained_evaluations=config.evaluation.sustained_evaluations,
                 stop_on_target=args.stop_on_target, configuration=config_to_dict(config),
+                results=results,
             )
+            saved = results.finish("finished", trainer.model, validation=result)
+            if "plot_error" in saved:
+                raise RuntimeError(saved["plot_error"])
             # A missed target is a reported learning outcome, not a fabricated pass.
             return 0 if result["validation_passed"] else 2
         for _ in range(updates):
-            print(json.dumps(trainer.update(), sort_keys=True, allow_nan=False), flush=True)
-        checkpoint = args.save or Path("models/ppo_smoke.pt")
+            record = {"event": "training", **trainer.update()}
+            results.record(record)
+            print(json.dumps(record, sort_keys=True, allow_nan=False), flush=True)
+        checkpoint = args.save or results.directory / "policy_final.pt"
         save_model(trainer.model, checkpoint, steps=trainer.total_steps)
+        measured = evaluate(trainer.model, evaluation_environment, seed=config.seed + 123)
+        # A smoke run has one evaluated policy, which is its best measured policy.
+        if config.environment.team:
+            save_model(trainer.model, results.directory / "policy_best.pt", steps=trainer.total_steps)
+        results.record({"event": "evaluation", "steps": trainer.total_steps,
+                        "update": trainer.updates, "deterministic": True,
+                        "eval_seed": config.seed + 123, "balanced_resets": False, **measured})
+        saved = results.finish("finished", trainer.model)
+        if "plot_error" in saved:
+            raise RuntimeError(saved["plot_error"])
         print(json.dumps({
-            "evaluation": evaluate(
-                trainer.model, evaluation_environment, seed=config.seed + 123,
-            ), "checkpoint": str(checkpoint),
+            "evaluation": measured, "checkpoint": str(checkpoint),
         }, allow_nan=False), flush=True)
         return 0
     except KeyboardInterrupt:
+        if results is not None:
+            results.finish("interrupted", trainer.model if trainer else None,
+                           collected_steps=trainer.total_steps if trainer else None)
         print("Training interrupted.", flush=True)
         return 130
     except Exception as error:
+        if results is not None and not results.finished:
+            results.finish("error", trainer.model if trainer else None, error=str(error),
+                           collected_steps=trainer.total_steps if trainer else None)
         print(f"Training failed: {type(error).__name__}: {error}", flush=True)
         return 1
     finally:

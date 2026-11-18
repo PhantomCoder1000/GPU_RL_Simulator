@@ -14,6 +14,9 @@ window, selected-state rendering and a qualified benchmark file reader.
 Database, full designer, eight finished pages and packaging remain deferred.
 CUDA remains the primary architecture. Create later modules incrementally.
 See [presentation implementation contracts](presentation_prototype.md).
+Stage 1 extends these contracts with per-lane moving circles, motion observations,
+and saved training/evaluation records. See [the Stage 1 specification](stage1_dynamic_obstacles.md).
+The original static tensor layout and benchmark remain supported.
 
 The existing .venv, Python 3.11, PyTorch/CUDA installation, and system
 configuration must remain intact.
@@ -153,6 +156,13 @@ may expose scalar state; it is not the headline CPU performance baseline.
 
 ## GPU-resident training pipeline
 
+GPU-resident simulation and policy training are established prior work, including
+[Isaac Gym (Makoviychuk et al., 2021)](https://arxiv.org/abs/2108.10470).
+This project implements a separate, simpler 2D PyTorch simulator and does not
+use Isaac Gym as its simulation backend. This citation records related work,
+not a claim that Isaac Gym was the project's originally selected base paper.
+See [references and contribution boundaries](references.md).
+
 CUDA state -> observations -> PPO inference -> actions -> environment step
 -> rewards -> rollout buffer -> GAE -> PPO optimization
 
@@ -184,6 +194,8 @@ Termination/truncation semantics:
 [Gymnasium time-limit guidance](https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/).
 PPO collection/update structure:
 [Original PPO paper](https://arxiv.org/abs/1707.06347).
+Advantage estimator:
+[GAE paper](https://arxiv.org/abs/1506.02438).
 
 ## Transfers and synchronization
 
@@ -275,3 +287,64 @@ runtime verification. No further milestone begins automatically.
 - rl/ implements actor/critic, owned rollout, GAE, clipped PPO and evaluation.
 - gui/ renders one selected state and the qualified historical pilot panel.
 - See presentation_prototype.md for implementation limits and local commands.
+
+## Stage 2 extension: ordered destinations
+
+The route is immutable configuration/geometry; tensor_state.py uploads it once.
+tensor_env.py keeps an independent device-local route index per lane and advances
+targets with a gather. The scalar oracle implements the same semantics independently.
+Route mode uses a new observation layout with progress and ordered future goals;
+static and Stage 1 layouts stay compatible with their matching policies.
+Intermediate arrivals continue the same episode and GAE recurrence. Reward uses
+the old active target, then the trainer bootstraps from the new-target observation.
+Final arrival alone succeeds; collision precedes arrival; the time limit covers
+the complete route. Existing PPO/GAE equations and worker separation are retained.
+RunResults exports full route configuration, complete-route success, destination
+counts/fractions and standard metrics; plotting adds a route-count row. The
+existing desktop displays one lane with numbered waypoint states and progress.
+See [Stage 2 contracts and commands](stage2_multiple_destinations.md).
+Multiple interacting robots and subsequent application expansion remain deferred.
+
+
+## Stage 3 extension: two interacting robots
+
+Stage 3 now implements the two-robot shared-world scenario alongside previous
+scenarios. CPU/CUDA factories select `team_env.py`; the scalar factory selects
+`team_reference.py`. N counts worlds, R=2 counts physical robots. World episode
+boundaries and per-robot completion/validity masks are distinct. The shared actor
+and critic use [N,2,D] observations and [N,2] actions, with world/robot axes
+flattened only in owned rollout storage. One swept unordered pair check catches
+robot exchanges and collisions with completed stationary robots. World-local
+obstacle phases advance once. A collision rolls back both moves and suppresses
+arrivals; completion requires both routes. PPO masks completed samples and
+bootstraps active timeout samples from final observations. New layout IDs prevent
+silent Stage 1/2 checkpoint reuse. Exports distinguish world transitions from
+active robot samples. The existing spawned worker and GUI-thread rendering remain.
+See [the exact Stage 3 contract](stage3_two_robots.md). Later stages stay deferred.
+
+
+## Varied presentation layouts correction
+
+GUI/CLI defaults now select validated episode layout banks for every scenario.
+`scenario_layouts.py` generates obstructed but connected layouts at setup;
+`layout_bank.py` uploads geometry once and performs device-local per-world masked
+selection. Routes, starts, obstacle phases and motion bounds belong to each
+selected world. The scalar oracle selects the same explicit layouts independently.
+Training and validation use disjoint layout subsets; evaluation reports actual
+coverage. Rendering consumes live snapshot geometry and route positions.
+Historical fixed fixtures/benchmark workloads remain supported. See
+[varied scenario semantics and actual validation outcomes](varied_layouts.md).
+
+
+## Learning frame and inference playback
+
+Square varied tasks normalize policy vector features toward the active goal,
+using C4 rotations for teams (preserving handedness) and optional D4 reflections
+for single robots. Inverse action-logit permutations retain world action meanings.
+Derived tensor buffers stay on the policy device. Coordinate-aware format-2
+checkpoints persist this interpretation and reject unsafe older readers.
+The worker creates an independent `PolicyPlayback` environment after natural
+training completion or Load. It owns deterministic stepping and terminal-frame
+holds, without optimizer/rollout/statistics mutation; selected CPU snapshots still
+cross to the GUI at bounded cadence. Best/final policies and all metric streams
+remain separate. See [actual validation and lifecycle tests](learning_and_playback.md).

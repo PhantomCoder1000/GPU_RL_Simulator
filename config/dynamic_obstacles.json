@@ -1,0 +1,5962 @@
+{
+  "schema_version": 1,
+  "name": "presentation-navigation",
+  "purpose": "training",
+  "device": {
+    "backend": "cuda",
+    "index": 0
+  },
+  "num_envs": 256,
+  "seed": 0,
+  "environment": {
+    "map": {
+      "name": "dynamic-varied-layouts-v1",
+      "width": 6,
+      "height": 6,
+      "obstacles": [
+        {
+          "center": {
+            "x": 3.0717380184651053,
+            "y": 2.935499186383874
+          },
+          "radius": 0.5916067735492119
+        }
+      ],
+      "start_pool": [
+        {
+          "x": 5.102367823375959,
+          "y": 2.394395610438828
+        }
+      ],
+      "target_pool": [
+        {
+          "x": 1.0757362079707744,
+          "y": 3.554805113135404
+        }
+      ],
+      "dynamic_obstacles": [
+        {
+          "center": {
+            "x": 4.07946471805959,
+            "y": 3.610721523683228
+          },
+          "radius": 0.18,
+          "velocity": {
+            "x": 0,
+            "y": 0.6075769689937194
+          },
+          "lower": {
+            "x": 4.07946471805959,
+            "y": 1.3207483236640851
+          },
+          "upper": {
+            "x": 4.07946471805959,
+            "y": 4.120748323664086
+          }
+        },
+        {
+          "center": {
+            "x": 2.07946471805959,
+            "y": 2.4978680402146685
+          },
+          "radius": 0.18,
+          "velocity": {
+            "x": 0,
+            "y": -0.5892274703833403
+          },
+          "lower": {
+            "x": 2.07946471805959,
+            "y": 1.3207483236640851
+          },
+          "upper": {
+            "x": 2.07946471805959,
+            "y": 4.120748323664086
+          }
+        }
+      ]
+    },
+    "robot": {
+      "radius": 0.25,
+      "speed": 1,
+      "timestep": 0.25
+    },
+    "rewards": {
+      "progress_weight": 8,
+      "step_cost": 0.01,
+      "success_bonus": 5,
+      "collision_penalty": 2,
+      "intermediate_bonus": 0
+    },
+    "observations": {
+      "max_obstacles": 16,
+      "include_obstacle_velocity": true,
+      "max_destinations": 0,
+      "include_other_robot": false
+    },
+    "goal_radius": 0.25,
+    "max_episode_steps": 128,
+    "route": null,
+    "team": null,
+    "episode_layouts": [
+      {
+        "map": {
+          "name": "dynamic-varied-000",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0717380184651053,
+                "y": 2.935499186383874
+              },
+              "radius": 0.5916067735492119
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.102367823375959,
+              "y": 2.394395610438828
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.0757362079707744,
+              "y": 3.554805113135404
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.07946471805959,
+                "y": 3.610721523683228
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6075769689937194
+              },
+              "lower": {
+                "x": 4.07946471805959,
+                "y": 1.3207483236640851
+              },
+              "upper": {
+                "x": 4.07946471805959,
+                "y": 4.120748323664086
+              }
+            },
+            {
+              "center": {
+                "x": 2.07946471805959,
+                "y": 2.4978680402146685
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5892274703833403
+              },
+              "lower": {
+                "x": 2.07946471805959,
+                "y": 1.3207483236640851
+              },
+              "upper": {
+                "x": 2.07946471805959,
+                "y": 4.120748323664086
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-001",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9792869215907234,
+                "y": 2.911781701068695
+              },
+              "radius": 0.6593140814240902
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9688495974431859,
+              "y": 2.1960186509405446
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 5.007103053933466,
+              "y": 3.6932458007352977
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.062816188650333,
+                "y": 3.1286447855002244
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6221508658027939
+              },
+              "lower": {
+                "x": 2.062816188650333,
+                "y": 1.3710052805629032
+              },
+              "upper": {
+                "x": 2.062816188650333,
+                "y": 4.171005280562904
+              }
+            },
+            {
+              "center": {
+                "x": 4.0628161886503324,
+                "y": 3.3691292459995252
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.43675139846779343
+              },
+              "lower": {
+                "x": 4.0628161886503324,
+                "y": 1.3710052805629032
+              },
+              "upper": {
+                "x": 4.0628161886503324,
+                "y": 4.171005280562904
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-002",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.1329257660991683,
+                "y": 3.0056174558622466
+              },
+              "radius": 0.5596090802277419
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.1382633498253203,
+              "y": 3.4168969366953004
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 5.0378476762535,
+              "y": 2.450578795505066
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.0734731804770026,
+                "y": 2.64834609888649
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5430395194472665
+              },
+              "lower": {
+                "x": 2.0734731804770026,
+                "y": 1.7443557560106677
+              },
+              "upper": {
+                "x": 2.0734731804770026,
+                "y": 4.544355756010668
+              }
+            },
+            {
+              "center": {
+                "x": 4.073473180477002,
+                "y": 2.1590141111822767
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5887208590174501
+              },
+              "lower": {
+                "x": 4.073473180477002,
+                "y": 1.7443557560106677
+              },
+              "upper": {
+                "x": 4.073473180477002,
+                "y": 4.544355756010668
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-003",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.096555018623194,
+                "y": 3.0334467654518633
+              },
+              "radius": 0.6870386805352307
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.5742934801789428,
+              "y": 1.0578215585505084
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.4393898219301673,
+              "y": 5.118630921548366
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.018092031930087,
+                "y": 2.005507448479616
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5811335094683269,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8309343751878957,
+                "y": 2.005507448479616
+              },
+              "upper": {
+                "x": 4.630934375187896,
+                "y": 2.005507448479616
+              }
+            },
+            {
+              "center": {
+                "x": 3.8459053432965558,
+                "y": 4.005507448479616
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5276503806125238,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8309343751878957,
+                "y": 4.005507448479616
+              },
+              "upper": {
+                "x": 4.630934375187896,
+                "y": 4.005507448479616
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-004",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9600302882136944,
+                "y": 2.951136860530769
+              },
+              "radius": 0.557166883328304
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.666808071176874,
+              "y": 5.073765294502619
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.397849295213101,
+              "y": 1.0422710583295645
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.107525367255686,
+                "y": 3.947504489680508
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.3589593930531523,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7837828715980093,
+                "y": 3.947504489680508
+              },
+              "upper": {
+                "x": 4.583782871598009,
+                "y": 3.947504489680508
+              }
+            },
+            {
+              "center": {
+                "x": 2.770329077426066,
+                "y": 1.947504489680508
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5309995657683355,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7837828715980093,
+                "y": 1.947504489680508
+              },
+              "upper": {
+                "x": 4.583782871598009,
+                "y": 1.947504489680508
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-005",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8660585161536263,
+                "y": 2.8879456742064056
+              },
+              "radius": 0.675577715464671
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.4540739775964546,
+              "y": 4.868579672190167
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.4168138980378697,
+              "y": 1.1467571097824456
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.715922800566015,
+                "y": 3.9918427161120875
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5039855706831899,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7232375030295037,
+                "y": 3.9918427161120875
+              },
+              "upper": {
+                "x": 4.523237503029503,
+                "y": 3.9918427161120875
+              }
+            },
+            {
+              "center": {
+                "x": 2.92978961223071,
+                "y": 1.9918427161120875
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4805968223316146,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7232375030295037,
+                "y": 1.9918427161120875
+              },
+              "upper": {
+                "x": 4.523237503029503,
+                "y": 1.9918427161120875
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-006",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0632467901573253,
+                "y": 3.1029833485399805
+              },
+              "radius": 0.6120012779652915
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9819284991159541,
+              "y": 3.3813289184573976
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.855035141663196,
+              "y": 2.5196074266322355
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.030502072418575,
+                "y": 3.490983507804871
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5356836274219792
+              },
+              "lower": {
+                "x": 2.030502072418575,
+                "y": 1.780764919310292
+              },
+              "upper": {
+                "x": 2.030502072418575,
+                "y": 4.580764919310292
+              }
+            },
+            {
+              "center": {
+                "x": 4.0305020724185745,
+                "y": 4.030905705050229
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5644573948609332
+              },
+              "lower": {
+                "x": 4.0305020724185745,
+                "y": 1.780764919310292
+              },
+              "upper": {
+                "x": 4.0305020724185745,
+                "y": 4.580764919310292
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-007",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.962340221223636,
+                "y": 2.9274532578692822
+              },
+              "radius": 0.6999897944826213
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.4795234608328838,
+              "y": 5.111303118443754
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.6717422953717898,
+              "y": 1.0764884861244965
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.8038187680977185,
+                "y": 4.016281898216805
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.36390774759937244,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3657918801378703,
+                "y": 4.016281898216805
+              },
+              "upper": {
+                "x": 4.165791880137871,
+                "y": 4.016281898216805
+              }
+            },
+            {
+              "center": {
+                "x": 2.7700181276876243,
+                "y": 2.0162818982168056
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.621872314105541,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3657918801378703,
+                "y": 2.0162818982168056
+              },
+              "upper": {
+                "x": 4.165791880137871,
+                "y": 2.0162818982168056
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-008",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.083540341043693,
+                "y": 3.157445418774052
+              },
+              "radius": 0.6287824629012806
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.4960365604266395,
+              "y": 1.1605026164851802
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.8300661208098155,
+              "y": 5.1397872718570845
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.3623396140975985,
+                "y": 2.061574319321427
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.3938031242830651,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4475607097659173,
+                "y": 2.061574319321427
+              },
+              "upper": {
+                "x": 4.247560709765917,
+                "y": 2.061574319321427
+              }
+            },
+            {
+              "center": {
+                "x": 3.1304259902467235,
+                "y": 4.061574319321426
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.40102187153017904,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4475607097659173,
+                "y": 4.061574319321426
+              },
+              "upper": {
+                "x": 4.247560709765917,
+                "y": 4.061574319321426
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-009",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.013479343272838,
+                "y": 2.927433829618928
+              },
+              "radius": 0.5739486155891335
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.5091112480204094,
+              "y": 4.911118754651219
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.5970894044838664,
+              "y": 0.9405814520739383
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.177486306729061,
+                "y": 3.939509409517885
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5691307046976701,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3814375123750593,
+                "y": 3.939509409517885
+              },
+              "upper": {
+                "x": 4.18143751237506,
+                "y": 3.939509409517885
+              }
+            },
+            {
+              "center": {
+                "x": 3.343553626761742,
+                "y": 1.939509409517885
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.506388040509208,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3814375123750593,
+                "y": 1.939509409517885
+              },
+              "upper": {
+                "x": 4.18143751237506,
+                "y": 1.939509409517885
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-010",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9801337006741777,
+                "y": 2.938424376731958
+              },
+              "radius": 0.5982720002972767
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.3764728701705313,
+              "y": 5.046552898380444
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.280912070482743,
+              "y": 1.082079250435725
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.3008696539191122,
+                "y": 3.978172973831974
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5813403178186474,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7332443280363143,
+                "y": 3.978172973831974
+              },
+              "upper": {
+                "x": 4.533244328036314,
+                "y": 3.978172973831974
+              }
+            },
+            {
+              "center": {
+                "x": 3.5864024304330493,
+                "y": 1.978172973831974
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.41691245457087783,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7332443280363143,
+                "y": 1.978172973831974
+              },
+              "upper": {
+                "x": 4.533244328036314,
+                "y": 1.978172973831974
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-011",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.815679788492446,
+                "y": 2.8542515977435374
+              },
+              "radius": 0.6708234063610844
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.155157155294773,
+              "y": 1.1697702961941332
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.550338173708625,
+              "y": 5.0050792750108775
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.6977001279817827,
+                "y": 1.9788548912474309
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.40181141463150977,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3307309608421953,
+                "y": 1.9788548912474309
+              },
+              "upper": {
+                "x": 4.130730960842196,
+                "y": 1.9788548912474309
+              }
+            },
+            {
+              "center": {
+                "x": 1.507142320496827,
+                "y": 3.9788548912474306
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6296326492101414,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3307309608421953,
+                "y": 3.9788548912474306
+              },
+              "upper": {
+                "x": 4.130730960842196,
+                "y": 3.9788548912474306
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-012",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8346078033005218,
+                "y": 3.08468313652474
+              },
+              "radius": 0.6176783194405597
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.122567915959497,
+              "y": 2.2710173039092036
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.915641317592713,
+              "y": 3.4879668137329842
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.9271319531146265,
+                "y": 1.671793247583672
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6165291871798868
+              },
+              "lower": {
+                "x": 3.9271319531146265,
+                "y": 1.4110866428094828
+              },
+              "upper": {
+                "x": 3.9271319531146265,
+                "y": 4.211086642809483
+              }
+            },
+            {
+              "center": {
+                "x": 1.9271319531146265,
+                "y": 3.297583250964144
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5703920877031833
+              },
+              "lower": {
+                "x": 1.9271319531146265,
+                "y": 1.4110866428094828
+              },
+              "upper": {
+                "x": 1.9271319531146265,
+                "y": 4.211086642809483
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-013",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.015039479466729,
+                "y": 2.9965119880282267
+              },
+              "radius": 0.5801307946469646
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.53758127749386,
+              "y": 4.778043212120247
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.5338004455577954,
+              "y": 1.134315273014192
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.075346805622801,
+                "y": 3.9556676686384713
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5933861724692236,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.826359955546377,
+                "y": 3.9556676686384713
+              },
+              "upper": {
+                "x": 4.626359955546377,
+                "y": 3.9556676686384713
+              }
+            },
+            {
+              "center": {
+                "x": 3.892353400219572,
+                "y": 1.9556676686384713
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5414989609495967,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.826359955546377,
+                "y": 1.9556676686384713
+              },
+              "upper": {
+                "x": 4.626359955546377,
+                "y": 1.9556676686384713
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-014",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.1453458274727613,
+                "y": 2.898137356629276
+              },
+              "radius": 0.5884603285899533
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.335953509272083,
+              "y": 5.037236526118976
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.8462439578866845,
+              "y": 1.1382664266236924
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.6209045902301975,
+                "y": 3.984257623207555
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.531715205663893,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4652067671978624,
+                "y": 3.984257623207555
+              },
+              "upper": {
+                "x": 4.265206767197863,
+                "y": 3.984257623207555
+              }
+            },
+            {
+              "center": {
+                "x": 3.821992121527121,
+                "y": 1.9842576232075548
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6143991277898603,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4652067671978624,
+                "y": 1.9842576232075548
+              },
+              "upper": {
+                "x": 4.265206767197863,
+                "y": 1.9842576232075548
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-015",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.03466246705635,
+                "y": 2.9158264214362135
+              },
+              "radius": 0.5660889653931109
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.041137434548308,
+              "y": 2.4727151959111446
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.048030325012404,
+              "y": 3.7111937897139007
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.9646420228366535,
+                "y": 3.3336723502330754
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.45362150280136154
+              },
+              "lower": {
+                "x": 3.9646420228366535,
+                "y": 1.3457385685489662
+              },
+              "upper": {
+                "x": 3.9646420228366535,
+                "y": 4.145738568548967
+              }
+            },
+            {
+              "center": {
+                "x": 1.9646420228366535,
+                "y": 1.5587962844930086
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.6484326774679317
+              },
+              "lower": {
+                "x": 1.9646420228366535,
+                "y": 1.3457385685489662
+              },
+              "upper": {
+                "x": 1.9646420228366535,
+                "y": 4.145738568548967
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-016",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9962460307859606,
+                "y": 3.115984016463598
+              },
+              "radius": 0.6188090520321944
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.8561988468150223,
+              "y": 2.3772669274850133
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.972715168004074,
+              "y": 3.8003568433062997
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.049083665948515,
+                "y": 1.8360374994888389
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6220866195153829
+              },
+              "lower": {
+                "x": 2.049083665948515,
+                "y": 1.4039829717757304
+              },
+              "upper": {
+                "x": 2.049083665948515,
+                "y": 4.203982971775731
+              }
+            },
+            {
+              "center": {
+                "x": 4.049083665948515,
+                "y": 1.904639494077458
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.44987384795598073
+              },
+              "lower": {
+                "x": 4.049083665948515,
+                "y": 1.4039829717757304
+              },
+              "upper": {
+                "x": 4.049083665948515,
+                "y": 4.203982971775731
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-017",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.921177834578017,
+                "y": 3.1469538762735896
+              },
+              "radius": 0.5747604676466466
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.001476081106338,
+              "y": 2.326082413645971
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.9059353853744241,
+              "y": 3.5274178728742296
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.922004408618586,
+                "y": 3.7419648261683345
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5573725763841029
+              },
+              "lower": {
+                "x": 3.922004408618586,
+                "y": 1.4543609739605414
+              },
+              "upper": {
+                "x": 3.922004408618586,
+                "y": 4.254360973960542
+              }
+            },
+            {
+              "center": {
+                "x": 1.9220044086185857,
+                "y": 4.019314715085519
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5625217277864042
+              },
+              "lower": {
+                "x": 1.9220044086185857,
+                "y": 1.4543609739605414
+              },
+              "upper": {
+                "x": 1.9220044086185857,
+                "y": 4.254360973960542
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-018",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9753116299515963,
+                "y": 2.9713190915963223
+              },
+              "radius": 0.5534678647557832
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.74176880800792,
+              "y": 5.031175300419103
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.3597432651910526,
+              "y": 1.0734323791417941
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.293273399593729,
+                "y": 4.070892767561235
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5078119711774896,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8400977652705028,
+                "y": 4.070892767561235
+              },
+              "upper": {
+                "x": 4.640097765270503,
+                "y": 4.070892767561235
+              }
+            },
+            {
+              "center": {
+                "x": 2.4362826100986474,
+                "y": 2.0708927675612343
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.3855935767970988,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8400977652705028,
+                "y": 2.0708927675612343
+              },
+              "upper": {
+                "x": 4.640097765270503,
+                "y": 2.0708927675612343
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-019",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.042905223060789,
+                "y": 2.95854468860214
+              },
+              "radius": 0.615864740716332
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.565461693741627,
+              "y": 5.068369069134968
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.6458265397242418,
+              "y": 1.0076652734257248
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.508685809838117,
+                "y": 3.920822617296486
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.3994045700802866,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4777355419059521,
+                "y": 3.920822617296486
+              },
+              "upper": {
+                "x": 4.277735541905953,
+                "y": 3.920822617296486
+              }
+            },
+            {
+              "center": {
+                "x": 3.4291932923232427,
+                "y": 1.9208226172964864
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.38303618427382924,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4777355419059521,
+                "y": 1.9208226172964864
+              },
+              "upper": {
+                "x": 4.277735541905953,
+                "y": 1.9208226172964864
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-020",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9756944833309404,
+                "y": 3.104017817372577
+              },
+              "radius": 0.5680189172513008
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.842026475074434,
+              "y": 2.388647561525496
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.9124384323328568,
+              "y": 3.624263160408486
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.023374253716554,
+                "y": 4.009991992110743
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.534665519099818
+              },
+              "lower": {
+                "x": 4.023374253716554,
+                "y": 1.4200091600104452
+              },
+              "upper": {
+                "x": 4.023374253716554,
+                "y": 4.220009160010446
+              }
+            },
+            {
+              "center": {
+                "x": 2.023374253716554,
+                "y": 1.635656615264638
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.47601882785381483
+              },
+              "lower": {
+                "x": 2.023374253716554,
+                "y": 1.4200091600104452
+              },
+              "upper": {
+                "x": 2.023374253716554,
+                "y": 4.220009160010446
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-021",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9194658498209964,
+                "y": 2.9744700316411916
+              },
+              "radius": 0.579335809296341
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9799658900566263,
+              "y": 2.2234547099950057
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 5.129252257203471,
+              "y": 3.7397309930047045
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9644771572318285,
+                "y": 2.09471869445892
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5396083460795225
+              },
+              "lower": {
+                "x": 1.9644771572318285,
+                "y": 1.3706459670701
+              },
+              "upper": {
+                "x": 1.9644771572318285,
+                "y": 4.1706459670701
+              }
+            },
+            {
+              "center": {
+                "x": 3.9644771572318285,
+                "y": 3.259075280819727
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.4923068860974158
+              },
+              "lower": {
+                "x": 3.9644771572318285,
+                "y": 1.3706459670701
+              },
+              "upper": {
+                "x": 3.9644771572318285,
+                "y": 4.1706459670701
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-022",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0190763818560065,
+                "y": 3.0231630584209745
+              },
+              "radius": 0.6170555629817752
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9904589896591331,
+              "y": 3.528367455313852
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 5.026178596724754,
+              "y": 2.4763113293310304
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.0529382325226124,
+                "y": 4.275124905474138
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.6428371422254717
+              },
+              "lower": {
+                "x": 2.0529382325226124,
+                "y": 1.7590082320663787
+              },
+              "upper": {
+                "x": 2.0529382325226124,
+                "y": 4.559008232066378
+              }
+            },
+            {
+              "center": {
+                "x": 4.052938232522613,
+                "y": 3.8218456784477763
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.49069754013095035
+              },
+              "lower": {
+                "x": 4.052938232522613,
+                "y": 1.7590082320663787
+              },
+              "upper": {
+                "x": 4.052938232522613,
+                "y": 4.559008232066378
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-023",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9160506711540357,
+                "y": 3.0707592312413383
+              },
+              "radius": 0.6943850642900313
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.0784811643355796,
+              "y": 2.4463410164793635
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.818932694020217,
+              "y": 3.6821998818169566
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9594146372281,
+                "y": 3.7087522831575597
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.38274102592233744
+              },
+              "lower": {
+                "x": 1.9594146372281,
+                "y": 1.3880594592120357
+              },
+              "upper": {
+                "x": 1.9594146372281,
+                "y": 4.1880594592120355
+              }
+            },
+            {
+              "center": {
+                "x": 3.9594146372281003,
+                "y": 3.907071990016288
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5616862610609297
+              },
+              "lower": {
+                "x": 3.9594146372281003,
+                "y": 1.3880594592120357
+              },
+              "upper": {
+                "x": 3.9594146372281003,
+                "y": 4.1880594592120355
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-024",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0405403532414352,
+                "y": 3.0910430877957777
+              },
+              "radius": 0.6796673264430508
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.7502889048791315,
+              "y": 4.942743495429434
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.3696721756016603,
+              "y": 1.112727219449279
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.5135541947549997,
+                "y": 3.9907891461686886
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.45810713723133356,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.825488862172084,
+                "y": 3.9907891461686886
+              },
+              "upper": {
+                "x": 4.625488862172084,
+                "y": 3.9907891461686886
+              }
+            },
+            {
+              "center": {
+                "x": 4.583501301793294,
+                "y": 1.9907891461686884
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5261916892642083,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.825488862172084,
+                "y": 1.9907891461686884
+              },
+              "upper": {
+                "x": 4.625488862172084,
+                "y": 1.9907891461686884
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-025",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.864764067255862,
+                "y": 3.004186534367445
+              },
+              "radius": 0.6858869787734792
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.1177133337317873,
+              "y": 3.7264213116865146
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 5.0863918166390185,
+              "y": 2.414680148928809
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9213868187486125,
+                "y": 3.511016655289507
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5825271411027603
+              },
+              "lower": {
+                "x": 1.9213868187486125,
+                "y": 1.8056744032848735
+              },
+              "upper": {
+                "x": 1.9213868187486125,
+                "y": 4.6056744032848735
+              }
+            },
+            {
+              "center": {
+                "x": 3.9213868187486125,
+                "y": 4.224235611424825
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5317129691019131
+              },
+              "lower": {
+                "x": 3.9213868187486125,
+                "y": 1.8056744032848735
+              },
+              "upper": {
+                "x": 3.9213868187486125,
+                "y": 4.6056744032848735
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-026",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.815731987741524,
+                "y": 2.9123913469052463
+              },
+              "radius": 0.6209027670310161
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.4027095150757964,
+              "y": 4.9748987333290815
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.2503578039041146,
+              "y": 1.0321208729105615
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.073093456982225,
+                "y": 4.011077060905163
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.4579043618769615,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7463979482277185,
+                "y": 4.011077060905163
+              },
+              "upper": {
+                "x": 4.546397948227718,
+                "y": 4.011077060905163
+              }
+            },
+            {
+              "center": {
+                "x": 2.3443930091135794,
+                "y": 2.011077060905163
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5667771147370174,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7463979482277185,
+                "y": 2.011077060905163
+              },
+              "upper": {
+                "x": 4.546397948227718,
+                "y": 2.011077060905163
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-027",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.1507303837398695,
+                "y": 3.0718104599037956
+              },
+              "radius": 0.6867085271457836
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.1943511025857738,
+              "y": 3.6701760725798214
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.98356272174466,
+              "y": 2.422952587821712
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.0590670787410525,
+                "y": 3.3692927552483773
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.49978411527022476
+              },
+              "lower": {
+                "x": 2.0590670787410525,
+                "y": 1.812625476036091
+              },
+              "upper": {
+                "x": 2.0590670787410525,
+                "y": 4.612625476036091
+              }
+            },
+            {
+              "center": {
+                "x": 4.0590670787410525,
+                "y": 1.9067506211859981
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6274151985215966
+              },
+              "lower": {
+                "x": 4.0590670787410525,
+                "y": 1.812625476036091
+              },
+              "upper": {
+                "x": 4.0590670787410525,
+                "y": 4.612625476036091
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-028",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8664427550534244,
+                "y": 3.0642338439573336
+              },
+              "radius": 0.6107603844700172
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.4492850735345186,
+              "y": 4.837740492270498
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.7216582603439656,
+              "y": 0.8157918943885003
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.2049316053054575,
+                "y": 4.001399285517561
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.59927323538152,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.41612848693615,
+                "y": 4.001399285517561
+              },
+              "upper": {
+                "x": 4.21612848693615,
+                "y": 4.001399285517561
+              }
+            },
+            {
+              "center": {
+                "x": 3.2598908239427784,
+                "y": 2.0013992855175613
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5184632108201002,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.41612848693615,
+                "y": 2.0013992855175613
+              },
+              "upper": {
+                "x": 4.21612848693615,
+                "y": 2.0013992855175613
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-029",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0739809205121684,
+                "y": 2.821472788118528
+              },
+              "radius": 0.6704203677213889
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.019917905027121,
+              "y": 3.4610797169831695
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.8278108411162928,
+              "y": 2.333819104924621
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.019597415941719,
+                "y": 2.1015009615467286
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5256013331053916
+              },
+              "lower": {
+                "x": 4.019597415941719,
+                "y": 1.7710734425868846
+              },
+              "upper": {
+                "x": 4.019597415941719,
+                "y": 4.571073442586885
+              }
+            },
+            {
+              "center": {
+                "x": 2.0195974159417194,
+                "y": 4.270230081546844
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5971835845654219
+              },
+              "lower": {
+                "x": 2.0195974159417194,
+                "y": 1.7710734425868846
+              },
+              "upper": {
+                "x": 2.0195974159417194,
+                "y": 4.571073442586885
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-030",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0068618577834116,
+                "y": 2.9714677133507577
+              },
+              "radius": 0.6733491620783023
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.63224086638436,
+              "y": 5.17840955180703
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.473404073386855,
+              "y": 1.1080850616630018
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9014235663443722,
+                "y": 4.003103156394137
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.43190264080696944,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7519787768236716,
+                "y": 4.003103156394137
+              },
+              "upper": {
+                "x": 4.551978776823671,
+                "y": 4.003103156394137
+              }
+            },
+            {
+              "center": {
+                "x": 3.3368160291003917,
+                "y": 2.0031031563941375
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.3704517735328297,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7519787768236716,
+                "y": 2.0031031563941375
+              },
+              "upper": {
+                "x": 4.551978776823671,
+                "y": 2.0031031563941375
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-031",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.901871864528305,
+                "y": 3.0248863760372093
+              },
+              "radius": 0.6551747235303922
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.4859239607994197,
+              "y": 4.931239279660458
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.5924290886640624,
+              "y": 0.8355643108013846
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9209247482664105,
+                "y": 4.018672554081775
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4072613034209143,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4239532350876944,
+                "y": 4.018672554081775
+              },
+              "upper": {
+                "x": 4.223953235087695,
+                "y": 4.018672554081775
+              }
+            },
+            {
+              "center": {
+                "x": 4.09024325429826,
+                "y": 2.0186725540817743
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6107814037187509,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4239532350876944,
+                "y": 2.0186725540817743
+              },
+              "upper": {
+                "x": 4.223953235087695,
+                "y": 2.0186725540817743
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-032",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0629609484246427,
+                "y": 3.1805694659729804
+              },
+              "radius": 0.5645405369186877
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.034432671974031,
+              "y": 3.6778050354401404
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.978506741295746,
+              "y": 2.6283256793467844
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.0620824386994534,
+                "y": 2.457817609539088
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.646172421522099
+              },
+              "lower": {
+                "x": 2.0620824386994534,
+                "y": 1.8398803080485193
+              },
+              "upper": {
+                "x": 2.0620824386994534,
+                "y": 4.639880308048519
+              }
+            },
+            {
+              "center": {
+                "x": 4.062082438699454,
+                "y": 4.37177941234782
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.3897391491266464
+              },
+              "lower": {
+                "x": 4.062082438699454,
+                "y": 1.8398803080485193
+              },
+              "upper": {
+                "x": 4.062082438699454,
+                "y": 4.639880308048519
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-033",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9789607472686126,
+                "y": 2.84654262802836
+              },
+              "radius": 0.6980059928896405
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.033968436469521,
+              "y": 2.1583698284382025
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.1999614712460924,
+              "y": 3.3763833477292624
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.026592040110416,
+                "y": 1.5045499835042875
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.48947374656545806
+              },
+              "lower": {
+                "x": 4.026592040110416,
+                "y": 1.3450929876487574
+              },
+              "upper": {
+                "x": 4.026592040110416,
+                "y": 4.145092987648757
+              }
+            },
+            {
+              "center": {
+                "x": 2.026592040110416,
+                "y": 1.3604569159042337
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.3830045146799558
+              },
+              "lower": {
+                "x": 2.026592040110416,
+                "y": 1.3450929876487574
+              },
+              "upper": {
+                "x": 2.026592040110416,
+                "y": 4.145092987648757
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-034",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0896425634891527,
+                "y": 2.925788049699898
+              },
+              "radius": 0.6330231129803383
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.913479468525444,
+              "y": 3.8286201188122173
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.140902236614398,
+              "y": 2.426857481560574
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.066821635121642,
+                "y": 2.7433043188137347
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.44129673080006887
+              },
+              "lower": {
+                "x": 4.066821635121642,
+                "y": 1.8295888689004551
+              },
+              "upper": {
+                "x": 4.066821635121642,
+                "y": 4.629588868900455
+              }
+            },
+            {
+              "center": {
+                "x": 2.0668216351216424,
+                "y": 2.580344568024678
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.43492729805538427
+              },
+              "lower": {
+                "x": 2.0668216351216424,
+                "y": 1.8295888689004551
+              },
+              "upper": {
+                "x": 2.0668216351216424,
+                "y": 4.629588868900455
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-035",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.917576305485866,
+                "y": 2.9606095871828364
+              },
+              "radius": 0.6651704203797831
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9355102650024946,
+              "y": 2.3402880577382943
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.983052021973942,
+              "y": 3.8503548444827067
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.003352487427899,
+                "y": 3.0826142704054553
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.4556397120248753
+              },
+              "lower": {
+                "x": 2.003352487427899,
+                "y": 1.4599928324305163
+              },
+              "upper": {
+                "x": 2.003352487427899,
+                "y": 4.259992832430516
+              }
+            },
+            {
+              "center": {
+                "x": 4.003352487427899,
+                "y": 2.9566902481652604
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.3999068395178701
+              },
+              "lower": {
+                "x": 4.003352487427899,
+                "y": 1.4599928324305163
+              },
+              "upper": {
+                "x": 4.003352487427899,
+                "y": 4.259992832430516
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-036",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.120799272789596,
+                "y": 2.874397845527521
+              },
+              "radius": 0.5974952585146251
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.7575469334254326,
+              "y": 0.8979616369648283
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.40382131291532,
+              "y": 4.987008596628836
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.7798008203709736,
+                "y": 1.9795674284580027
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.3915083371079151,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8312388218117466,
+                "y": 1.9795674284580027
+              },
+              "upper": {
+                "x": 4.631238821811746,
+                "y": 1.9795674284580027
+              }
+            },
+            {
+              "center": {
+                "x": 3.5937280237839992,
+                "y": 3.9795674284580027
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.44137301555806124,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8312388218117466,
+                "y": 3.9795674284580027
+              },
+              "upper": {
+                "x": 4.631238821811746,
+                "y": 3.9795674284580027
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-037",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.1315108815774755,
+                "y": 3.0262772666616953
+              },
+              "radius": 0.5861827127410727
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.808985143678679,
+              "y": 4.938662134333481
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.38565337292164,
+              "y": 1.1335422291132362
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.398426473587021,
+                "y": 3.980704681423995
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.4122882534030165,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8670834187179461,
+                "y": 3.980704681423995
+              },
+              "upper": {
+                "x": 4.6670834187179455,
+                "y": 3.980704681423995
+              }
+            },
+            {
+              "center": {
+                "x": 2.0721927163282015,
+                "y": 1.980704681423995
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4617429651987459,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8670834187179461,
+                "y": 1.980704681423995
+              },
+              "upper": {
+                "x": 4.6670834187179455,
+                "y": 1.980704681423995
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-038",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0736407334939506,
+                "y": 2.843567597053967
+              },
+              "radius": 0.685348899460197
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.693511929482648,
+              "y": 4.987545520508132
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.598760849146741,
+              "y": 0.8671599717156608
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.202516531549616,
+                "y": 3.9728039232723447
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6300019499104632,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8160127601013016,
+                "y": 3.9728039232723447
+              },
+              "upper": {
+                "x": 4.6160127601013015,
+                "y": 3.9728039232723447
+              }
+            },
+            {
+              "center": {
+                "x": 3.643504627932952,
+                "y": 1.9728039232723447
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5817164227290444,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8160127601013016,
+                "y": 1.9728039232723447
+              },
+              "upper": {
+                "x": 4.6160127601013015,
+                "y": 1.9728039232723447
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-039",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9770188185743813,
+                "y": 2.863494380417666
+              },
+              "radius": 0.5941516497445445
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.354599891072932,
+              "y": 0.7495296762005279
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.4284036001565514,
+              "y": 5.090609679064459
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.5069649241870882,
+                "y": 1.9220685491971672
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4373238372674304,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4206692806544112,
+                "y": 1.9220685491971672
+              },
+              "upper": {
+                "x": 4.220669280654412,
+                "y": 1.9220685491971672
+              }
+            },
+            {
+              "center": {
+                "x": 1.4764546331851758,
+                "y": 3.922068549197167
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5278381546081411,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.4206692806544112,
+                "y": 3.922068549197167
+              },
+              "upper": {
+                "x": 4.220669280654412,
+                "y": 3.922068549197167
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-040",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.088407605876831,
+                "y": 3.2098402948543665
+              },
+              "radius": 0.6812833410053856
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.228067736226627,
+              "y": 0.933343465662694
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.4034029601803777,
+              "y": 5.028359184747156
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.2476161337768112,
+                "y": 2.07518984026205
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5088279538789766,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3986109261360906,
+                "y": 2.07518984026205
+              },
+              "upper": {
+                "x": 4.198610926136091,
+                "y": 2.07518984026205
+              }
+            },
+            {
+              "center": {
+                "x": 1.8237159446120765,
+                "y": 4.07518984026205
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.38266431145584384,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3986109261360906,
+                "y": 4.07518984026205
+              },
+              "upper": {
+                "x": 4.198610926136091,
+                "y": 4.07518984026205
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-041",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0158987437219755,
+                "y": 3.042019957931938
+              },
+              "radius": 0.6259245110145996
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 1.1469453497563544,
+              "y": 3.529806531118952
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.860742127567686,
+              "y": 2.2455719851217624
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9532841512429069,
+                "y": 2.320445982395807
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5455204869070986
+              },
+              "lower": {
+                "x": 1.9532841512429069,
+                "y": 1.7586367675748897
+              },
+              "upper": {
+                "x": 1.9532841512429069,
+                "y": 4.55863676757489
+              }
+            },
+            {
+              "center": {
+                "x": 3.9532841512429067,
+                "y": 4.312338383057695
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.44044394596306935
+              },
+              "lower": {
+                "x": 3.9532841512429067,
+                "y": 1.7586367675748897
+              },
+              "upper": {
+                "x": 3.9532841512429067,
+                "y": 4.55863676757489
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-042",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.083015527294749,
+                "y": 3.027834211540706
+              },
+              "radius": 0.6124962256841605
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.1986490031041517,
+              "y": 1.185665770937968
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.6145877486215934,
+              "y": 5.111194457266057
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.0733642476788283,
+                "y": 2.0131783361765345
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4651171397728241,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.333162484566702,
+                "y": 2.0131783361765345
+              },
+              "upper": {
+                "x": 4.133162484566703,
+                "y": 2.0131783361765345
+              }
+            },
+            {
+              "center": {
+                "x": 3.8911704441585178,
+                "y": 4.0131783361765345
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6064664049914364,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.333162484566702,
+                "y": 4.0131783361765345
+              },
+              "upper": {
+                "x": 4.133162484566703,
+                "y": 4.0131783361765345
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-043",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0024720183019884,
+                "y": 2.983014946169557
+              },
+              "radius": 0.6801388425024967
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.157882198170829,
+              "y": 2.426130812730789
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.9554008481126565,
+              "y": 3.4384318791295736
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.991954848810611,
+                "y": 2.244068217848349
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.40018238876066997
+              },
+              "lower": {
+                "x": 3.991954848810611,
+                "y": 1.3537737297178434
+              },
+              "upper": {
+                "x": 3.991954848810611,
+                "y": 4.153773729717844
+              }
+            },
+            {
+              "center": {
+                "x": 1.991954848810611,
+                "y": 3.8237498368862055
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.512904846997959
+              },
+              "lower": {
+                "x": 1.991954848810611,
+                "y": 1.3537737297178434
+              },
+              "upper": {
+                "x": 1.991954848810611,
+                "y": 4.153773729717844
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-044",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8316259848855396,
+                "y": 3.04760558788811
+              },
+              "radius": 0.6823007246519666
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.898095170725043,
+              "y": 2.524452375422696
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.8471114873942592,
+              "y": 3.759666120837324
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.944626988408754,
+                "y": 3.7746438688185706
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.36875292574784974
+              },
+              "lower": {
+                "x": 3.944626988408754,
+                "y": 1.4605403641892267
+              },
+              "upper": {
+                "x": 3.944626988408754,
+                "y": 4.260540364189227
+              }
+            },
+            {
+              "center": {
+                "x": 1.9446269884087541,
+                "y": 3.124377583351148
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.37560524665776635
+              },
+              "lower": {
+                "x": 1.9446269884087541,
+                "y": 1.4605403641892267
+              },
+              "upper": {
+                "x": 1.9446269884087541,
+                "y": 4.260540364189227
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-045",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9777379776076685,
+                "y": 2.9842700779184215
+              },
+              "radius": 0.6332932527154274
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.2100074684316917,
+              "y": 1.247794798455211
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.3780293360630234,
+              "y": 4.958905163083291
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.9572403949983608,
+                "y": 2.054444630921095
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5866248866591406,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3528376079175155,
+                "y": 2.054444630921095
+              },
+              "upper": {
+                "x": 4.152837607917516,
+                "y": 2.054444630921095
+              }
+            },
+            {
+              "center": {
+                "x": 1.7607215107452496,
+                "y": 4.054444630921095
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.45547645747281557,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3528376079175155,
+                "y": 4.054444630921095
+              },
+              "upper": {
+                "x": 4.152837607917516,
+                "y": 4.054444630921095
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-046",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8637230376134593,
+                "y": 3.0227071506193104
+              },
+              "radius": 0.6059936371162593
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.054065374689161,
+              "y": 2.380632002846745
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.8181233646163006,
+              "y": 3.499680219871116
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.966905098075201,
+                "y": 3.458656626309221
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.40015611191837086
+              },
+              "lower": {
+                "x": 3.966905098075201,
+                "y": 1.4635762499542837
+              },
+              "upper": {
+                "x": 3.966905098075201,
+                "y": 4.263576249954284
+              }
+            },
+            {
+              "center": {
+                "x": 1.966905098075201,
+                "y": 3.0313974510075186
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.529208989708277
+              },
+              "lower": {
+                "x": 1.966905098075201,
+                "y": 1.4635762499542837
+              },
+              "upper": {
+                "x": 1.966905098075201,
+                "y": 4.263576249954284
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-047",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.927366434762691,
+                "y": 2.8910065649568053
+              },
+              "radius": 0.5689053424707508
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.811825629617473,
+              "y": 2.53282716921884
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.0714059584127422,
+              "y": 3.362753797682158
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.931137818126937,
+                "y": 2.6469091533204256
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.41489582261590957
+              },
+              "lower": {
+                "x": 3.931137818126937,
+                "y": 1.359378731518246
+              },
+              "upper": {
+                "x": 3.931137818126937,
+                "y": 4.159378731518246
+              }
+            },
+            {
+              "center": {
+                "x": 1.931137818126937,
+                "y": 2.6640688141509377
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.508359653555486
+              },
+              "lower": {
+                "x": 1.931137818126937,
+                "y": 1.359378731518246
+              },
+              "upper": {
+                "x": 1.931137818126937,
+                "y": 4.159378731518246
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-048",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8625013601948033,
+                "y": 3.0651786687668467
+              },
+              "radius": 0.6355338295434863
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.1295242540516615,
+              "y": 2.5809866660981435
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.9407317748788838,
+              "y": 3.4563725939671808
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.9763298105182594,
+                "y": 3.252292139265874
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.6190036984668796
+              },
+              "lower": {
+                "x": 3.9763298105182594,
+                "y": 1.4020924223949054
+              },
+              "upper": {
+                "x": 3.9763298105182594,
+                "y": 4.202092422394905
+              }
+            },
+            {
+              "center": {
+                "x": 1.9763298105182596,
+                "y": 3.5804431514495834
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5244807376303675
+              },
+              "lower": {
+                "x": 1.9763298105182596,
+                "y": 1.4020924223949054
+              },
+              "upper": {
+                "x": 1.9763298105182596,
+                "y": 4.202092422394905
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-049",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.8755368943505197,
+                "y": 2.979486236069228
+              },
+              "radius": 0.5924529607295724
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.7767370408462038,
+              "y": 2.352784776243415
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.818676052965185,
+              "y": 3.6858289393474486
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9485662868582174,
+                "y": 1.4580129040014724
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.3606954565033532
+              },
+              "lower": {
+                "x": 1.9485662868582174,
+                "y": 1.4029869692615131
+              },
+              "upper": {
+                "x": 1.9485662868582174,
+                "y": 4.202986969261514
+              }
+            },
+            {
+              "center": {
+                "x": 3.9485662868582176,
+                "y": 3.96977103323001
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5303670028835545
+              },
+              "lower": {
+                "x": 3.9485662868582176,
+                "y": 1.4029869692615131
+              },
+              "upper": {
+                "x": 3.9485662868582176,
+                "y": 4.202986969261514
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-050",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0121585852733332,
+                "y": 2.890517202015945
+              },
+              "radius": 0.6362372134242151
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.107178934563756,
+              "y": 2.307013346059825
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 0.9898057333348385,
+              "y": 3.60926007991052
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.0292145215446356,
+                "y": 2.753208752743869
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.4053578631594636
+              },
+              "lower": {
+                "x": 4.0292145215446356,
+                "y": 1.3373609889922253
+              },
+              "upper": {
+                "x": 4.0292145215446356,
+                "y": 4.137360988992225
+              }
+            },
+            {
+              "center": {
+                "x": 2.0292145215446356,
+                "y": 3.722517038351355
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.40447507321349424
+              },
+              "lower": {
+                "x": 2.0292145215446356,
+                "y": 1.3373609889922253
+              },
+              "upper": {
+                "x": 2.0292145215446356,
+                "y": 4.137360988992225
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-051",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9959098822095744,
+                "y": 2.9775550932799444
+              },
+              "radius": 0.6869388478032388
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9139547933003492,
+              "y": 2.3085086257286953
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.917207661263523,
+              "y": 3.620730817819053
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.020575392404679,
+                "y": 3.817335879530076
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.3916042492588964
+              },
+              "lower": {
+                "x": 2.020575392404679,
+                "y": 1.4642519019601217
+              },
+              "upper": {
+                "x": 2.020575392404679,
+                "y": 4.264251901960122
+              }
+            },
+            {
+              "center": {
+                "x": 4.0205753924046785,
+                "y": 2.8087192739411364
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.6072550673147209
+              },
+              "lower": {
+                "x": 4.0205753924046785,
+                "y": 1.4642519019601217
+              },
+              "upper": {
+                "x": 4.0205753924046785,
+                "y": 4.264251901960122
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-052",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.835238397140939,
+                "y": 3.030124912298628
+              },
+              "radius": 0.6166445707637109
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.308961142724634,
+              "y": 1.0538359896396035
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.4975896106004662,
+              "y": 5.036506329262431
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.642050486498293,
+                "y": 2.0123061252329317
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4966924487469645,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.372256356403931,
+                "y": 2.0123061252329317
+              },
+              "upper": {
+                "x": 4.172256356403931,
+                "y": 2.0123061252329317
+              }
+            },
+            {
+              "center": {
+                "x": 2.3459681304189823,
+                "y": 4.012306125232931
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6349483308652613,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.372256356403931,
+                "y": 4.012306125232931
+              },
+              "upper": {
+                "x": 4.172256356403931,
+                "y": 4.012306125232931
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-053",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0506907202551585,
+                "y": 3.0288765995440445
+              },
+              "radius": 0.6896478899676741
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.084612539786465,
+              "y": 2.3723445535532717
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.1044853712865752,
+              "y": 3.8534521708947618
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.028472378440764,
+                "y": 3.1281513969004733
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.372256192304043
+              },
+              "lower": {
+                "x": 4.028472378440764,
+                "y": 1.4777281676353222
+              },
+              "upper": {
+                "x": 4.028472378440764,
+                "y": 4.277728167635322
+              }
+            },
+            {
+              "center": {
+                "x": 2.0284723784407634,
+                "y": 3.5491508615286396
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.462442794392499
+              },
+              "lower": {
+                "x": 2.0284723784407634,
+                "y": 1.4777281676353222
+              },
+              "upper": {
+                "x": 2.0284723784407634,
+                "y": 4.277728167635322
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-054",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.057970023764061,
+                "y": 3.032542928296784
+              },
+              "radius": 0.6115655988304968
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.489018516728677,
+              "y": 4.924706103082071
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.686085867777178,
+              "y": 0.8760186964946446
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.9257532100495656,
+                "y": 3.930683037689935
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5635033288162478,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3568326190935311,
+                "y": 3.930683037689935
+              },
+              "upper": {
+                "x": 4.156832619093532,
+                "y": 3.930683037689935
+              }
+            },
+            {
+              "center": {
+                "x": 2.69965098634352,
+                "y": 1.930683037689935
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5502775731469878,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3568326190935311,
+                "y": 1.930683037689935
+              },
+              "upper": {
+                "x": 4.156832619093532,
+                "y": 1.930683037689935
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-055",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.131069613650327,
+                "y": 2.963605960406613
+              },
+              "radius": 0.6627987409503432
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.499152774792174,
+              "y": 1.152886389444858
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.396482913312382,
+              "y": 5.012197435010449
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.1270365006442393,
+                "y": 1.985573789476858
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5301363708591545,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8490660732000836,
+                "y": 1.985573789476858
+              },
+              "upper": {
+                "x": 4.649066073200084,
+                "y": 1.985573789476858
+              }
+            },
+            {
+              "center": {
+                "x": 2.6433671161786023,
+                "y": 3.985573789476858
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.3664963942588058,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8490660732000836,
+                "y": 3.985573789476858
+              },
+              "upper": {
+                "x": 4.649066073200084,
+                "y": 3.985573789476858
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-056",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.928274837232325,
+                "y": 3.0251305740214773
+              },
+              "radius": 0.6124461310612438
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.558006205723579,
+              "y": 5.056787211403581
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.1473325504008747,
+              "y": 1.1624527084264487
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.3607815783118946,
+                "y": 4.074127336996419
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.5098514038143576,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7314935318654057,
+                "y": 4.074127336996419
+              },
+              "upper": {
+                "x": 4.531493531865405,
+                "y": 4.074127336996419
+              }
+            },
+            {
+              "center": {
+                "x": 3.9671690539160513,
+                "y": 2.0741273369964195
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.5657257531635997,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.7314935318654057,
+                "y": 2.0741273369964195
+              },
+              "upper": {
+                "x": 4.531493531865405,
+                "y": 2.0741273369964195
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-057",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0332000078726526,
+                "y": 2.9626062420209904
+              },
+              "radius": 0.6700918425774807
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.785528805677521,
+              "y": 2.2972907962176894
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.096698901432265,
+              "y": 3.561129783276584
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 3.97105127211047,
+                "y": 1.7006767253348323
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.4465951020233868
+              },
+              "lower": {
+                "x": 3.97105127211047,
+                "y": 1.4356697547007635
+              },
+              "upper": {
+                "x": 3.97105127211047,
+                "y": 4.235669754700764
+              }
+            },
+            {
+              "center": {
+                "x": 1.97105127211047,
+                "y": 3.9450424864258604
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.49173945479919867
+              },
+              "lower": {
+                "x": 1.97105127211047,
+                "y": 1.4356697547007635
+              },
+              "upper": {
+                "x": 1.97105127211047,
+                "y": 4.235669754700764
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-058",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0637594183386923,
+                "y": 3.177888903852805
+              },
+              "radius": 0.6857855936640715
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 2.1969533498096645,
+              "y": 1.131844843210982
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 3.3518989011166362,
+              "y": 4.8953588873374265
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.9069598006544135,
+                "y": 2.038497860511192
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.4097135676012491,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3434574856809562,
+                "y": 2.038497860511192
+              },
+              "upper": {
+                "x": 4.1434574856809565,
+                "y": 2.038497860511192
+              }
+            },
+            {
+              "center": {
+                "x": 3.3048631398697674,
+                "y": 4.038497860511192
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.6449630489293376,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.3434574856809562,
+                "y": 4.038497860511192
+              },
+              "upper": {
+                "x": 4.1434574856809565,
+                "y": 4.038497860511192
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-059",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.2020214786137413,
+                "y": 3.0437790854201077
+              },
+              "radius": 0.5676405812696648
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.5126182488941855,
+              "y": 5.14495756443603
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.592183779853835,
+              "y": 0.9780653367576098
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.9331275668496364,
+                "y": 4.048850375486016
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.48416378764228907,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8730392226626058,
+                "y": 4.048850375486016
+              },
+              "upper": {
+                "x": 4.673039222662606,
+                "y": 4.048850375486016
+              }
+            },
+            {
+              "center": {
+                "x": 3.0868162179382206,
+                "y": 2.048850375486016
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.43735797650384167,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8730392226626058,
+                "y": 2.048850375486016
+              },
+              "upper": {
+                "x": 4.673039222662606,
+                "y": 2.048850375486016
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-060",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.1214079799310386,
+                "y": 2.9372046352813315
+              },
+              "radius": 0.6187085833247374
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 4.8752393928502755,
+              "y": 2.3755074154917595
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.1329991786574447,
+              "y": 3.6269238094995138
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.021239777661348,
+                "y": 2.888825307754499
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.5211580666795428
+              },
+              "lower": {
+                "x": 4.021239777661348,
+                "y": 1.4364602779109255
+              },
+              "upper": {
+                "x": 4.021239777661348,
+                "y": 4.2364602779109255
+              }
+            },
+            {
+              "center": {
+                "x": 2.021239777661348,
+                "y": 2.993918856502733
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5166179386367911
+              },
+              "lower": {
+                "x": 2.021239777661348,
+                "y": 1.4364602779109255
+              },
+              "upper": {
+                "x": 2.021239777661348,
+                "y": 4.2364602779109255
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-061",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 2.9425596055890377,
+                "y": 3.0680733069169897
+              },
+              "radius": 0.6537288882847574
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 0.9229811257821907,
+              "y": 3.5943601233866413
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 4.751695193492005,
+              "y": 2.342147751626995
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 1.949013265832863,
+                "y": 3.350401686102069
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.5143606543539818
+              },
+              "lower": {
+                "x": 1.949013265832863,
+                "y": 1.748853569193956
+              },
+              "upper": {
+                "x": 1.949013265832863,
+                "y": 4.548853569193955
+              }
+            },
+            {
+              "center": {
+                "x": 3.949013265832863,
+                "y": 1.930650083582476
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.3561786250987773
+              },
+              "lower": {
+                "x": 3.949013265832863,
+                "y": 1.748853569193956
+              },
+              "upper": {
+                "x": 3.949013265832863,
+                "y": 4.548853569193955
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-062",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.110734821038656,
+                "y": 2.834914264960724
+              },
+              "radius": 0.6155937401793179
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 5.074071280744426,
+              "y": 2.5169138718640833
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 1.035078493733867,
+              "y": 3.5113095832372823
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 4.039951664363845,
+                "y": 1.3594128145274278
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": 0.3876757889523288
+              },
+              "lower": {
+                "x": 4.039951664363845,
+                "y": 1.337595396337945
+              },
+              "upper": {
+                "x": 4.039951664363845,
+                "y": 4.137595396337946
+              }
+            },
+            {
+              "center": {
+                "x": 2.039951664363845,
+                "y": 1.8827918122132532
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0,
+                "y": -0.4338611131911762
+              },
+              "lower": {
+                "x": 2.039951664363845,
+                "y": 1.337595396337945
+              },
+              "upper": {
+                "x": 2.039951664363845,
+                "y": 4.137595396337946
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      },
+      {
+        "map": {
+          "name": "dynamic-varied-063",
+          "width": 6,
+          "height": 6,
+          "obstacles": [
+            {
+              "center": {
+                "x": 3.0963930317081276,
+                "y": 2.939348880049218
+              },
+              "radius": 0.6106590003860674
+            }
+          ],
+          "start_pool": [
+            {
+              "x": 3.7796041607111253,
+              "y": 4.9799088710260895
+            }
+          ],
+          "target_pool": [
+            {
+              "x": 2.4041988294153147,
+              "y": 0.8785076405785908
+            }
+          ],
+          "dynamic_obstacles": [
+            {
+              "center": {
+                "x": 2.4655442715395153,
+                "y": 3.9424285512045354
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": -0.628246494077982,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8231971030779435,
+                "y": 3.9424285512045354
+              },
+              "upper": {
+                "x": 4.623197103077944,
+                "y": 3.9424285512045354
+              }
+            },
+            {
+              "center": {
+                "x": 3.756019830307788,
+                "y": 1.9424285512045352
+              },
+              "radius": 0.18,
+              "velocity": {
+                "x": 0.617500096550945,
+                "y": 0
+              },
+              "lower": {
+                "x": 1.8231971030779435,
+                "y": 1.9424285512045352
+              },
+              "upper": {
+                "x": 4.623197103077944,
+                "y": 1.9424285512045352
+              }
+            }
+          ]
+        },
+        "robot": {
+          "radius": 0.25,
+          "speed": 1,
+          "timestep": 0.25
+        },
+        "rewards": {
+          "progress_weight": 8,
+          "step_cost": 0.01,
+          "success_bonus": 5,
+          "collision_penalty": 2,
+          "intermediate_bonus": 0
+        },
+        "observations": {
+          "max_obstacles": 16,
+          "include_obstacle_velocity": true,
+          "max_destinations": 0,
+          "include_other_robot": false
+        },
+        "goal_radius": 0.25,
+        "max_episode_steps": 128,
+        "route": null,
+        "team": null,
+        "episode_layouts": []
+      }
+    ]
+  },
+  "ppo": {
+    "rollout_horizon": 64,
+    "minibatch_size": 1024,
+    "epochs": 4,
+    "total_transitions": 8388608,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_epsilon": 0.2,
+    "entropy_coefficient": 0.01,
+    "value_coefficient": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "evaluation": {
+    "episodes": 128,
+    "interval_updates": 4,
+    "success_threshold": 0.8,
+    "sustained_evaluations": 3
+  },
+  "benchmark": {
+    "environment_counts": [
+      1,
+      16,
+      64,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "warmup_batch_steps": 256,
+    "measured_batch_steps": 2048,
+    "repeats": 5,
+    "cpu_threads": null
+  }
+}

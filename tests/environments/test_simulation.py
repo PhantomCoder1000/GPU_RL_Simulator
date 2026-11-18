@@ -44,6 +44,9 @@ def assert_scalar_batch(scalar, batch, index=0):
 
 def assert_batches(a, b):
     for name in a.__dataclass_fields__:
+        if getattr(a, name) is None:
+            assert getattr(b, name) is None
+            continue
         torch.testing.assert_close(
             getattr(a, name).cpu(), getattr(b, name).cpu(), rtol=1e-5, atol=ATOL,
         )

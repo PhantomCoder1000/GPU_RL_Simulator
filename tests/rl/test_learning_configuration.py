@@ -21,7 +21,7 @@ def test_learning_json_matches_presentation_environment_and_ppo_defaults():
     assert saved.environment != benchmark_environment()
     assert saved.environment.goal_radius == benchmark_environment().goal_radius
     assert saved.environment.rewards.progress_weight == 8
-    assert saved.ppo.entropy_coefficient == .002
+    assert saved.ppo.entropy_coefficient == .01
     # Preserve the pilot task instead of altering its recorded workload.
     benchmark = benchmark_environment()
     assert len(benchmark.map.obstacles) == 4
@@ -35,7 +35,7 @@ def test_validation_command_loads_full_settings_and_equal_pair_evaluation():
         "--save-best", "models/presentation_learning_best.pt", "--stop-on-target",
     ])
     config, updates, validation = build_training_config(args)
-    assert validation and updates == 64
+    assert validation and updates == 512
     assert config.num_envs == 256 and config.ppo.rollout_horizon == 64
     assert config.evaluation.episodes == 128
     assert config.evaluation.episodes % 16 == 0
@@ -47,6 +47,15 @@ def test_smoke_defaults_remain_two_updates_and_eight_evaluation_episodes():
     assert not validation and updates == 2
     assert config.ppo.rollout_horizon == 32 and config.ppo.epochs == 2
     assert config.ppo.minibatch_size == 512 and config.evaluation.episodes == 8
+
+
+def test_dynamic_cli_configuration_preserves_static_defaults():
+    args = build_parser().parse_args(["--scenario", "dynamic", "--updates", "2"])
+    dynamic, updates, validation = build_training_config(args)
+    assert dynamic.environment.map.dynamic_obstacles
+    assert dynamic.environment.observations.dimension == 100
+    assert dynamic.environment.goal_radius == presentation_config().environment.goal_radius
+    assert not presentation_config().environment.map.dynamic_obstacles
 
 
 @pytest.mark.parametrize("arguments", [

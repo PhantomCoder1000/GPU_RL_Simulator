@@ -12,7 +12,7 @@ from gpu_robot_platform.config.schema import (
 )
 from gpu_robot_platform.environments.specs import (
     CircleObstacle, EnvironmentConfig, MapConfig, ObservationConfig, Point2D,
-    RewardConfig, RobotConfig,
+    RewardConfig, RobotConfig, MovingCircleObstacle, RouteConfig, TeamConfig,
 )
 
 
@@ -74,6 +74,15 @@ def config_from_dict(value: dict[str, Any]) -> ExperimentConfig:
                         )
                     obstacles.append(_construct(CircleObstacle, circle))
                 map_values["obstacles"] = tuple(obstacles)
+            if "dynamic_obstacles" in map_values:
+                moving = []
+                for obstacle in _sequence(map_values["dynamic_obstacles"], "dynamic_obstacles"):
+                    circle = _object(obstacle, MovingCircleObstacle)
+                    for key in ("center", "velocity", "lower", "upper"):
+                        if key in circle:
+                            circle[key] = _construct(Point2D, _object(circle[key], Point2D))
+                    moving.append(_construct(MovingCircleObstacle, circle))
+                map_values["dynamic_obstacles"] = tuple(moving)
             env["map"] = _construct(MapConfig, map_values)
         for key, cls in (
             ("robot", RobotConfig), ("rewards", RewardConfig),
@@ -81,6 +90,27 @@ def config_from_dict(value: dict[str, Any]) -> ExperimentConfig:
         ):
             if key in env:
                 env[key] = _construct(cls, _object(env[key], cls))
+        if env.get("route") is not None:
+            route = _object(env["route"], RouteConfig)
+            if "destinations" in route:
+                route["destinations"] = tuple(_construct(Point2D, _object(point, Point2D))
+                                              for point in _sequence(route["destinations"], "destinations"))
+            env["route"] = _construct(RouteConfig, route)
+        if env.get("team") is not None:
+            team = _object(env["team"], TeamConfig)
+            team["starts"] = tuple(_construct(Point2D, _object(p, Point2D))
+                                   for p in _sequence(team["starts"], "starts"))
+            routes = []
+            for value in _sequence(team["routes"], "routes"):
+                route = _object(value, RouteConfig)
+                route["destinations"] = tuple(_construct(Point2D, _object(p, Point2D))
+                                               for p in _sequence(route["destinations"], "destinations"))
+                routes.append(_construct(RouteConfig, route))
+            team["routes"] = tuple(routes)
+            env["team"] = _construct(TeamConfig, team)
+        if "episode_layouts" in env:
+            env["episode_layouts"] = tuple(config_from_dict({"schema_version": 1, "environment": layout}).environment
+                                           for layout in _sequence(env["episode_layouts"], "episode_layouts"))
         values["environment"] = _construct(EnvironmentConfig, env)
     for key, cls in (
         ("ppo", PPOConfig), ("evaluation", EvaluationConfig),

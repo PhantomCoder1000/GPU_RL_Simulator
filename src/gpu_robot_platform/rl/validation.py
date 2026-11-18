@@ -28,7 +28,7 @@ def train_with_validation(
     trainer, evaluation_environment, *, updates, eval_interval, best_path,
     eval_seed=123, balanced_resets=True, threshold=0.8,
     sustained_evaluations=3, stop_on_target=False, configuration=None,
-    emit=_emit_json,
+    emit=_emit_json, results=None,
 ):
     """No demonstrations, action hints or success overrides enter training.
 
@@ -47,6 +47,11 @@ def train_with_validation(
     best_update = 0
     best_steps = 0
     streak = 0
+
+    def publish(record):
+        if results is not None:
+            results.record(record)
+        emit(record)
 
     def measure():
         nonlocal best_score, best_metrics, best_update, best_steps
@@ -72,7 +77,7 @@ def train_with_validation(
             "elapsed_seconds": time.perf_counter() - started,
         }
         history.append(record)
-        emit(record)
+        publish(record)
         return metrics
 
     baseline = measure()
@@ -81,7 +86,7 @@ def train_with_validation(
         report = trainer.update()
         if report is None:
             raise RuntimeError("validation training was cancelled")
-        emit({
+        publish({
             "event": "training", **report,
             "elapsed_seconds": time.perf_counter() - started,
         })
@@ -124,6 +129,6 @@ def train_with_validation(
     summary_path.write_text(
         json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8",
     )
-    emit({key: value for key, value in summary.items()
+    publish({key: value for key, value in summary.items()
           if key not in ("evaluation_history", "configuration")})
     return summary

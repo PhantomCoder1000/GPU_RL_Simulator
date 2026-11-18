@@ -17,6 +17,11 @@ class StepResult:
     next_observations describe the states after automatic reset.
     Episode returns/lengths are valid only where terminated | truncated.
     success is true only for a successfully terminated transition.
+    In route mode success requires the final ordered arrival. destination_reached
+    marks this tick's arrival; episode_destinations_reached counts the ended
+    episode's ordered arrivals (zero on continuing ticks). Both are None for
+    legacy single-destination tasks. Intermediate step_observations already
+    contain the newly active target, and no episode boundary is generated.
 
     Frozen prevents field reassignment; it does not make tensors immutable.
     Results may borrow backend buffers until the next mutating API call.
@@ -31,6 +36,8 @@ class StepResult:
     success: "torch.Tensor"
     episode_returns: "torch.Tensor"
     episode_lengths: "torch.Tensor"
+    destination_reached: "torch.Tensor | None" = None
+    episode_destinations_reached: "torch.Tensor | None" = None
 
     def validate_metadata(
         self, layout: EnvironmentTensorLayout, *, device: "torch.device"
@@ -47,6 +54,11 @@ class EnvironmentSnapshot:
     robot_positions: tuple[tuple[float, float], ...]
     target_positions: tuple[tuple[float, float], ...]
     episode_steps: tuple[int, ...]
+    obstacle_geometry: tuple[tuple[tuple[float, float, float], ...], ...] = ()
+    route_progress: tuple[int, ...] = ()
+    layout_ids: tuple[int, ...] = ()
+    routes: tuple = ()
+    starts: tuple = ()
 
     def __post_init__(self) -> None:
         from gpu_robot_platform.utils.validation import integer, number
@@ -68,6 +80,26 @@ class EnvironmentSnapshot:
             number("snapshot y", position[1])
         for step in self.episode_steps:
             integer("snapshot episode step", step)
+        if not isinstance(self.route_progress, tuple):
+            raise ValueError("route_progress must be a tuple")
+        if self.route_progress and len(self.route_progress) != len(self.indices):
+            raise ValueError("route progress length must match selected indices")
+        for progress in self.route_progress:
+            integer("route progress", progress)
+        if not isinstance(self.obstacle_geometry, tuple):
+            raise ValueError("snapshot obstacle_geometry must be a tuple")
+        if self.obstacle_geometry:
+            if len(self.obstacle_geometry) != len(self.indices):
+                raise ValueError("snapshot obstacle geometry length must match indices")
+            for row in self.obstacle_geometry:
+                if not isinstance(row, tuple):
+                    raise ValueError("snapshot obstacle row must be a tuple")
+                for circle in row:
+                    if not isinstance(circle, tuple) or len(circle) != 3:
+                        raise ValueError("snapshot circles must be coordinate/radius triples")
+                    number("obstacle x", circle[0])
+                    number("obstacle y", circle[1])
+                    number("obstacle radius", circle[2], positive=True)
 
 
 @runtime_checkable

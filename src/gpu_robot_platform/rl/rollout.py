@@ -1,4 +1,11 @@
-"""Owned, device-resident rollout storage and boundary-aware GAE."""
+"""Owned, device-resident rollout storage and boundary-aware GAE.
+
+GAE: Schulman et al., High-Dimensional Continuous Control Using Generalized
+Advantage Estimation (2015), https://arxiv.org/abs/1506.02438.
+Time-limit bootstrapping follows the distinction explained at
+https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/.
+These are established methods. See docs/references.md for attribution.
+"""
 
 import torch
 
@@ -51,6 +58,7 @@ class RolloutBuffer:
         self.truncated = torch.empty(shape, dtype=torch.bool, device=device)
         self.advantages = torch.empty(shape, device=device)
         self.returns = torch.empty(shape, device=device)
+        self.valid = torch.ones(shape, dtype=torch.bool, device=device)
         self.position = 0
 
     def finish(self, gamma: float, gae_lambda: float) -> None:
@@ -69,6 +77,6 @@ class RolloutBuffer:
         return {
             "observations": self.observations.flatten(0, 1),
             **{name: getattr(self, name).flatten() for name in (
-                "actions", "log_probs", "values", "advantages", "returns",
+                "actions", "log_probs", "values", "advantages", "returns", "valid",
             )},
         }

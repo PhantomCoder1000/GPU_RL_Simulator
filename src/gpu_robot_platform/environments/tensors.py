@@ -54,20 +54,36 @@ class EnvironmentTensorLayout:
     observation_dim: int
     max_obstacles: int
     action_count: int = 9
+    include_obstacle_velocity: bool = False
+    dynamic_obstacles: bool = False
+    max_destinations: int = 0
+    per_world_geometry: bool = False
 
     def __post_init__(self) -> None:
         integer("num_envs", self.num_envs, minimum=1)
         integer("observation_dim", self.observation_dim, minimum=1)
         integer("max_obstacles", self.max_obstacles)
+        integer("max_destinations", self.max_destinations)
         if type(self.action_count) is not int or self.action_count != 9:
             raise ValueError("version 1 defines exactly nine discrete actions")
-        if self.observation_dim != 4 + 4 * self.max_obstacles:
-            raise ValueError("observation_dim does not match version 1 obstacle layout")
+        if (type(self.include_obstacle_velocity) is not bool
+                or type(self.dynamic_obstacles) is not bool):
+            raise ValueError("layout flags must be bool")
+        if self.dynamic_obstacles and not self.include_obstacle_velocity:
+            raise ValueError("dynamic layout requires velocities")
+        route_size = 2 + 3 * self.max_destinations if self.max_destinations else 0
+        if self.observation_dim != 4 + (6 if self.include_obstacle_velocity else 4) * self.max_obstacles + route_size:
+            raise ValueError("observation_dim does not match the selected obstacle layout")
 
     @classmethod
     def from_config(cls, config: "ExperimentConfig") -> "EnvironmentTensorLayout":
         observations = config.environment.observations
-        return cls(config.num_envs, observations.dimension, observations.max_obstacles)
+        if config.environment.team:
+            return TeamTensorLayout(config.num_envs, observations.dimension, observations.max_obstacles)
+        return cls(config.num_envs, observations.dimension, observations.max_obstacles,
+                   include_obstacle_velocity=observations.include_obstacle_velocity,
+                   dynamic_obstacles=bool(config.environment.map.dynamic_obstacles),
+                   max_destinations=observations.max_destinations, per_world_geometry=bool(config.environment.episode_layouts))
 
     @property
     def actions(self) -> TensorSpec:
@@ -86,7 +102,7 @@ class EnvironmentTensorLayout:
     @property
     def step_fields(self) -> tuple[TensorSpec, ...]:
         n, d = self.num_envs, self.observation_dim
-        return (
+        common = (
             TensorSpec("step_observations", (n, d), TensorDType.FLOAT32),
             TensorSpec("next_observations", (n, d), TensorDType.FLOAT32),
             TensorSpec("rewards", (n,), TensorDType.FLOAT32),
@@ -96,16 +112,74 @@ class EnvironmentTensorLayout:
             TensorSpec("episode_returns", (n,), TensorDType.FLOAT32),
             TensorSpec("episode_lengths", (n,), TensorDType.INT64),
         )
+        return common + ((TensorSpec("destination_reached", (n,), TensorDType.BOOL),
+                          TensorSpec("episode_destinations_reached", (n,), TensorDType.INT64))
+                         if self.max_destinations else ())
 
     @property
     def state_fields(self) -> tuple[TensorSpec, ...]:
         n, m = self.num_envs, self.max_obstacles
-        return (
+        common = (
             TensorSpec("robot_positions", (n, 2), TensorDType.FLOAT32),
             TensorSpec("target_positions", (n, 2), TensorDType.FLOAT32),
             TensorSpec("episode_steps", (n,), TensorDType.INT64),
             TensorSpec("running_returns", (n,), TensorDType.FLOAT32),
-            # One immutable map is shared by the batch in version 1.
-            TensorSpec("obstacles", (m, 3), TensorDType.FLOAT32),
+            # Static maps share geometry; moving maps own geometry per lane.
+            TensorSpec("obstacles", (n, m, 3) if self.dynamic_obstacles or self.per_world_geometry else (m, 3), TensorDType.FLOAT32),
             TensorSpec("obstacle_valid", (m,), TensorDType.BOOL),
         )
+        dynamic = ((TensorSpec("obstacle_velocities", (n, m, 2), TensorDType.FLOAT32),)
+                   if self.dynamic_obstacles or self.per_world_geometry else ())
+        route = ((TensorSpec("route_indices", (n,), TensorDType.INT64),)
+                 if self.max_destinations else ())
+        return common + dynamic + route
+
+
+@dataclass(frozen=True)
+class TeamTensorLayout:
+    """World-major layout. Episode flags are per world; policy fields per robot."""
+    num_envs: int
+    observation_dim: int
+    max_obstacles: int
+    robots_per_world: int = 2
+    action_count: int = 9
+
+    @property
+    def actions(self):
+        return TensorSpec("actions", (self.num_envs, 2), TensorDType.INT64)
+
+    @property
+    def observations(self):
+        return TensorSpec("observations", (self.num_envs, 2, self.observation_dim), TensorDType.FLOAT32)
+
+    @property
+    def reset_mask(self):
+        return TensorSpec("reset_mask", (self.num_envs,), TensorDType.BOOL)
+
+    @property
+    def step_fields(self):
+        n, d = self.num_envs, self.observation_dim
+        return tuple(TensorSpec(name, shape, dtype) for name, shape, dtype in (
+            ("step_observations", (n,2,d), TensorDType.FLOAT32),
+            ("next_observations", (n,2,d), TensorDType.FLOAT32),
+            ("rewards", (n,2), TensorDType.FLOAT32),
+            ("terminated", (n,), TensorDType.BOOL), ("truncated", (n,), TensorDType.BOOL),
+            ("success", (n,), TensorDType.BOOL), ("episode_returns", (n,), TensorDType.FLOAT32),
+            ("episode_lengths", (n,), TensorDType.INT64),
+            ("destination_reached", (n,2), TensorDType.BOOL),
+            ("episode_destinations_reached", (n,2), TensorDType.INT64),
+            ("active", (n,2), TensorDType.BOOL), ("robot_completed", (n,2), TensorDType.BOOL),
+            ("episode_robot_completed", (n,2), TensorDType.BOOL),
+            ("robot_collisions", (n,), TensorDType.BOOL), ("obstacle_collisions", (n,), TensorDType.BOOL)))
+
+    @property
+    def state_fields(self):
+        n, m = self.num_envs, self.max_obstacles
+        return tuple(TensorSpec(name, shape, dtype) for name, shape, dtype in (
+            ("robot_positions", (n,2,2), TensorDType.FLOAT32),
+            ("velocities", (n,2,2), TensorDType.FLOAT32),
+            ("route_indices", (n,2), TensorDType.INT64),
+            ("episode_steps", (n,), TensorDType.INT64),
+            ("running_returns", (n,), TensorDType.FLOAT32),
+            ("obstacles", (n,m,3), TensorDType.FLOAT32),
+            ("obstacle_velocities", (n,m,2), TensorDType.FLOAT32)))

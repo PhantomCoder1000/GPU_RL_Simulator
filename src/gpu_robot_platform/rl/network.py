@@ -15,13 +15,20 @@ class PolicyOutput:
 
 
 class ActorCritic(nn.Module):
-    def __init__(self, observation_dim: int, action_count: int = 9, hidden_size: int = 128):
+    def __init__(self, observation_dim: int, action_count: int = 9, hidden_size: int = 128, coordinate_spec=None):
         super().__init__()
         if min(observation_dim, action_count, hidden_size) < 1:
             raise ValueError("network dimensions must be positive")
         self.observation_dim = observation_dim
         self.action_count = action_count
         self.hidden_size = hidden_size
+        self.coordinate_spec = coordinate_spec
+        self.coordinate_frame = None
+        if coordinate_spec is not None:
+            if action_count != 9:
+                raise ValueError("coordinate-aware navigation requires nine actions")
+            from gpu_robot_platform.rl.coordinates import GoalCoordinateFrame
+            self.coordinate_frame = GoalCoordinateFrame(coordinate_spec, observation_dim)
         self.features = nn.Sequential(
             nn.Linear(observation_dim, hidden_size), nn.Tanh(),
             nn.Linear(hidden_size, hidden_size), nn.Tanh(),
@@ -38,10 +45,18 @@ class ActorCritic(nn.Module):
         nn.init.zeros_(self.critic.bias)
 
     def forward(self, observations: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        permutation = None
+        if self.coordinate_frame is not None:
+            observations, permutation = self.coordinate_frame(observations)
         features = self.features(observations)
-        return self.actor(features), self.critic(features).squeeze(-1)
+        logits = self.actor(features)
+        if permutation is not None:
+            logits = logits.gather(-1, permutation)
+        return logits, self.critic(features).squeeze(-1)
 
     def value(self, observations: torch.Tensor) -> torch.Tensor:
+        if self.coordinate_frame is not None:
+            observations, _ = self.coordinate_frame(observations)
         return self.critic(self.features(observations)).squeeze(-1)
 
     def act(self, observations: torch.Tensor, *, deterministic: bool = False) -> PolicyOutput:

@@ -10,7 +10,8 @@ ENV = ROOT / "src" / "gpu_robot_platform" / "environments"
 def test_simulation_hot_path_excludes_host_reads_and_environment_loops():
     targets = {
         "tensor_env.py": {"step", "_apply_reset", "_observe", "reset_mask"},
-        "tensor_kernels.py": {"collision_mask", "write_observations"},
+        "tensor_kernels.py": {"collision_mask", "write_observations",
+                              "advance_obstacles", "moving_collision_mask", "write_route_observations"},
     }
     forbidden = {"cpu", "numpy", "item", "tolist", "nonzero", "synchronize", "to", "cuda"}
     checked = set()
