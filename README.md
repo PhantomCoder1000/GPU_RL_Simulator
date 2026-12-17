@@ -128,8 +128,6 @@ No editable install is required; pytest imports src directly and benchmark_env.p
 bootstraps the checkout. launch_gui.py and train_ppo.py do the same. Package metadata is not a final dependency lock or
 deployment specification.
 
-## Benchmark
-
 Quick pilot (explicit single-thread CPU diagnostic):
 
     & .\.venv\Scripts\python.exe .\benchmark_env.py --counts 1 64 256 1024 4096 --steps 256 --warmup 64 --repeats 3 --cpu-threads 1
